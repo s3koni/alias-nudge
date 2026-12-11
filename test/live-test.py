@@ -38,6 +38,10 @@ ALIAS_NUDGE_GAP=4
 ALIAS_NUDGE_FORMAT='-> alias: %s'
 ALIAS_NUDGE_FACE='fg=242,italic'
 ALIAS_NUDGE_ACCEPT_KEY='M-a'
+ALIAS_NUDGE_EXPAND=1
+ALIAS_NUDGE_EXPAND_SHOW=final
+ALIAS_NUDGE_EXPAND_FORMAT='=> %s'
+ALIAS_NUDGE_EXPAND_MAX_PER_SESSION=1
 """
 
 RC = """\
@@ -48,6 +52,9 @@ alias hw='echo hello world'
 alias dy='date +%Y'
 alias ls='ls --color=auto'
 alias gst='git status'
+alias l1='ls -1'
+alias e='echo'
+alias hi='e hi there'
 export ALIAS_NUDGE_CONFIG={conf!r}
 source {plugin!r}
 ble-attach
@@ -198,7 +205,11 @@ def run_checks(t):
     t.clear()
 
     t.type("ls")
-    expect_line(t, "self-referencing alias 'ls' gives no hint", "$ ls")
+    expect_line(t, "self-referencing alias 'ls': expansion only", "$ ls    => ls --color=auto")
+    t.clear()
+    t.type("ls -1")
+    expect_line(t, "both hints: expansion, then the alias for it",
+                "$ ls -1    => ls --color=auto -1    -> alias: l1")
     t.clear()
 
     t.type("alias up='uptime'")
@@ -206,6 +217,58 @@ def run_checks(t):
     t.clear()
     t.type("uptime")
     expect_line(t, "alias defined mid-session is picked up", "$ uptime    -> alias: up")
+    t.clear()
+
+    # --- expansion hint ---
+    t.type("hi")
+    expect_line(t, "nested alias shows the final command", "$ hi    => echo hi there")
+    check("expansion is grey (242) and italic", t.hint_style() == ("6c6c6c", True), f"style {t.hint_style()}")
+    check("cursor stays after the alias", t.screen.cursor.x == len("$ hi"))
+    t.type(" you")
+    expect_line(t, "arguments follow the expansion", "$ hi you    => echo hi there you")
+    t.key(b"\r", 0.8)
+    check("Enter runs exactly the typed line",
+          t.line(t.screen.cursor.y - 1) == "hi there you",
+          f"output line {t.line(t.screen.cursor.y - 1)!r}")
+    t.type("hi")
+    check("after one run (limit 1) the expansion is retired",
+          "=>" not in t.line() and t.line().startswith("$ hi"), f"screen {t.line()!r}")
+    t.clear()
+    t.type("e x")
+    expect_line(t, "the nested alias it used is retired too", "$ e x")
+    t.clear()
+
+    t.type("alias hi='e bye'")
+    t.key(b"\r", 0.8)
+    t.clear()
+    t.type("hi")
+    expect_line(t, "redefined alias shows again (over history 'hi you')", "$ hi    => echo bye")
+    t.clear()
+    t.type("ALIAS_NUDGE_EXPAND_SHOW=steps")
+    t.key(b"\r", 0.8)
+    t.clear()
+    t.type("hi")
+    expect_line(t, "EXPAND_SHOW=steps shows every level", "$ hi    => e bye => echo bye")
+    t.clear()
+    t.type("ALIAS_NUDGE_EXPAND_SHOW=final")
+    t.key(b"\r", 0.8)
+    t.clear()
+    t.type("cd /tmp && hi")
+    expect_line(t, "alias after && is expanded", "$ cd /tmp && hi    => cd /tmp && echo bye")
+    t.type(" ")
+    expect_line(t, "expansion stays while arguments are typed", "$ cd /tmp && hi     => cd /tmp && echo bye")
+    t.clear()
+
+    # Keys arriving together over the hint: ble.sh batches them; none may be
+    # lost or repeated, and Enter must still run exactly what was typed.
+    t.type("hi")
+    t.key(b" one two three", 1.0)
+    check("a fast burst of keys over the hint arrives intact",
+          t.line().startswith("$ hi one two three") and "threee" not in t.line(),
+          f"screen {t.line()!r}")
+    t.key(b"\r", 0.8)
+    check("  ...and Enter runs it", t.line(t.screen.cursor.y - 1) == "bye one two three",
+          f"output line {t.line(t.screen.cursor.y - 1)!r}")
     t.clear()
 
 
@@ -272,9 +335,9 @@ def write_svg(t, path, rows):
 
 def screenshot(t, path):
     t.clear()
-    t.type("alias gst='git status'")
+    t.type("alias update='curl -fsSL https://get.example.sh | sh'")
     t.key(b"\r", 0.8)
-    t.type("git status", settle=1.0)
+    t.type("update", settle=1.0)
     rows = [y for y in range(ROWS) if t.line(y)]
     write_svg(t, path, rows)
     print(f"  wrote {path}")
