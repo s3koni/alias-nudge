@@ -21,24 +21,44 @@ This branch is the Bash version, a pure-Bash plugin for [ble.sh](https://github.
 
 ## Installation
 
-1. Clone the repository somewhere permanent:
+Installing takes two steps: get the files, then load the plugin from your shell startup file.
 
-   ```bash
-   git clone https://github.com/s3koni/alias-nudge.git ~/.local/share/alias-nudge
-   ```
+### 1. Get the files
 
-   To update later, run `git -C ~/.local/share/alias-nudge pull`.
+Both methods below install the same two files:
 
-2. Copy the config file to your config folder so plugin updates don't overwrite your settings:
+- the plugin, at `~/.local/share/alias-nudge/alias-nudge.bash`
+- your config file, at `~/.config/alias-nudge/alias-nudge.conf`
 
-   ```bash
-   mkdir -p ~/.config/alias-nudge
-   cp ~/.local/share/alias-nudge/alias-nudge.conf ~/.config/alias-nudge/
-   ```
+#### Download (no git needed)
 
-3. Load the plugin in one of the two ways below.
+```bash
+mkdir -p ~/.local/share/alias-nudge ~/.config/alias-nudge
+curl -fsSL https://raw.githubusercontent.com/s3koni/alias-nudge/main/alias-nudge.bash \
+  -o ~/.local/share/alias-nudge/alias-nudge.bash
+[ -f ~/.config/alias-nudge/alias-nudge.conf ] ||
+  curl -fsSL https://raw.githubusercontent.com/s3koni/alias-nudge/main/alias-nudge.conf \
+    -o ~/.config/alias-nudge/alias-nudge.conf
+```
 
-### Option A: `~/.blerc`
+To update, run the same commands again. They replace the plugin but keep your config, because the config is only downloaded if you don't have one yet.
+
+#### Or clone with git
+
+```bash
+git clone https://github.com/s3koni/alias-nudge.git ~/.local/share/alias-nudge
+mkdir -p ~/.config/alias-nudge
+[ -f ~/.config/alias-nudge/alias-nudge.conf ] ||
+  cp ~/.local/share/alias-nudge/alias-nudge.conf ~/.config/alias-nudge/
+```
+
+To update, run `git -C ~/.local/share/alias-nudge pull`. Your config in `~/.config` isn't affected.
+
+### 2. Load the plugin
+
+Load it from `~/.blerc` or from `~/.bashrc`. You only need one of the two.
+
+#### In `~/.blerc`
 
 ```bash
 # ~/.blerc
@@ -47,7 +67,7 @@ source ~/.local/share/alias-nudge/alias-nudge.bash
 
 ble.sh usually reads `~/.blerc` before the aliases defined further down `~/.bashrc`. That's fine: the plugin rebuilds its alias index when ble.sh attaches, and again at each prompt if the number of aliases has changed.
 
-### Option B: `~/.bashrc`
+#### In `~/.bashrc`
 
 Source the plugin after ble.sh has loaded:
 
