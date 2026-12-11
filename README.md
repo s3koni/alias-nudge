@@ -64,9 +64,22 @@ Each shell's version lives on its own branch. Select a card to open that branch.
 
 ### Bash
 
-Requires Bash 4.2 or newer and [ble.sh](https://github.com/akinomyoga/ble.sh) 0.4 or newer.
+Requires Bash 4.2 or newer (check with `echo $BASH_VERSION`; on macOS, `brew install bash`) and [ble.sh](https://github.com/akinomyoga/ble.sh) 0.4 or newer.
 
-**1. Download the plugin and its config file**
+**1. Install ble.sh**
+
+Skip this step if `echo $BLE_VERSION` in a new terminal already prints a version.
+
+```bash
+curl -fsSL https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly.tar.xz | tar xJf -
+bash ble-nightly/ble.sh --install ~/.local/share
+rm -rf ble-nightly
+echo 'source -- ~/.local/share/blesh/ble.sh' >> ~/.bashrc
+```
+
+This is ble.sh's own quick install, and needs only `curl`, `tar` and `xz`. To build it from source or use a package manager, see [ble.sh's instructions](https://github.com/akinomyoga/ble.sh#quick-instructions).
+
+**2. Download the plugin and its config file**
 
 ```bash
 mkdir -p ~/.local/share/alias-nudge ~/.config/alias-nudge
@@ -77,13 +90,13 @@ curl -fsSL https://raw.githubusercontent.com/s3koni/alias-nudge/bash/alias-nudge
     -o ~/.config/alias-nudge/alias-nudge.conf
 ```
 
-**2. Load it from `~/.blerc`**
+**3. Load it from `~/.blerc`**
 
 ```bash
-source ~/.local/share/alias-nudge/alias-nudge.bash
+echo 'source ~/.local/share/alias-nudge/alias-nudge.bash' >> ~/.blerc
 ```
 
-Open a new terminal, type one of your aliases, and pause. To update, run step 1 again: it replaces the plugin and keeps your config.
+Open a new terminal, type one of your aliases, and pause. To update, run step 2 again: it replaces the plugin and keeps your config.
 
 To install with git, load from `~/.bashrc`, or change the settings, see the [Bash documentation](https://github.com/s3koni/alias-nudge/blob/bash/README.md#installation).
 
@@ -125,11 +138,11 @@ https://raw.githubusercontent.com/s3koni/alias-nudge/<branch>/<file>
 | Zsh | [`zsh`](https://github.com/s3koni/alias-nudge/tree/zsh) | | Coming soon |
 | Fish | [`fish`](https://github.com/s3koni/alias-nudge/tree/fish) | | Coming soon |
 
-To pin a release, put its tag where the branch name goes. Tags are named per shell, for example `bash-v0.2.0`:
+To pin a release, put its tag where the branch name goes. Tags are named per shell, for example `bash-v0.2.1`:
 
 ```text
-https://raw.githubusercontent.com/s3koni/alias-nudge/bash-v0.2.0/alias-nudge.bash
-https://raw.githubusercontent.com/s3koni/alias-nudge/bash-v0.2.0/alias-nudge.conf
+https://raw.githubusercontent.com/s3koni/alias-nudge/bash-v0.2.1/alias-nudge.bash
+https://raw.githubusercontent.com/s3koni/alias-nudge/bash-v0.2.1/alias-nudge.conf
 ```
 
 ## How the repository is organised
