@@ -366,8 +366,8 @@ def features(t):
 
 SHELLS = [
     ("bash", "Bash", "with ble.sh", True),
-    ("zsh", "Zsh", "Coming in a later release", False),
-    ("fish", "Fish", "Coming in a later release", False),
+    ("zsh", "Zsh", "In development", False),
+    ("fish", "Fish", "In development", False),
 ]
 
 
@@ -377,7 +377,7 @@ def shell_card(t, branch, name, sub, available):
 @keyframes ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
 .ping{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
 """
-    status = "Available" if available else "Planned"
+    status = "Available" if available else "Coming soon"
     o = svg_open(w, h, f"{name}: {status}. Branch {branch}.", style)
     o += [
         "<defs>",
@@ -397,18 +397,17 @@ def shell_card(t, branch, name, sub, available):
     ]
     if available:
         o += [
-            f'<rect x="22" y="112" width="98" height="24" rx="12" fill="{t["okbg"]}" fill-opacity="{t["okbg_op"]}"/>',
-            f'<circle class="ping" cx="36" cy="124" r="3.5" fill="{t["ok"]}"/>',
-            f'<circle cx="36" cy="124" r="3.5" fill="{t["ok"]}"/>',
-            f'<text class="sans" x="47" y="128.5" font-size="12.5" font-weight="600" fill="{t["ok"]}">Available</text>',
+            f'<circle class="ping" cx="25.5" cy="124" r="3.5" fill="{t["ok"]}"/>',
+            f'<circle cx="25.5" cy="124" r="3.5" fill="{t["ok"]}"/>',
+            f'<text class="sans" x="37" y="128" font-size="11" font-weight="600" letter-spacing="2" '
+            f'fill="{t["ok"]}">AVAILABLE</text>',
             f'<path d="M{w - 40} 70l8 8-8 8" fill="none" stroke="{t["text2"]}" stroke-width="2" '
             'stroke-linecap="round" stroke-linejoin="round"/>',
         ]
     else:
         o += [
-            f'<rect x="22.5" y="112.5" width="86" height="23" rx="11.5" fill="none" stroke="{t["border"]}"/>',
-            f'<circle cx="36" cy="124" r="3.5" fill="none" stroke="{t["text3"]}" stroke-width="1.5"/>',
-            f'<text class="sans" x="47" y="128.5" font-size="12.5" font-weight="600" fill="{t["text3"]}">Planned</text>',
+            f'<text class="sans" x="22" y="128" font-size="11" font-weight="600" letter-spacing="2" '
+            f'fill="{t["text3"]}">COMING SOON</text>',
         ]
     o.append("</svg>")
     return "\n".join(o)
@@ -431,13 +430,11 @@ def page_header(t, branch, name, sub, available):
 @keyframes drift1{{0%{{transform:translate(0,0)}}100%{{transform:translate(60px,18px)}}}}
 @keyframes drift2{{0%{{transform:translate(0,0)}}100%{{transform:translate(-70px,-16px)}}}}
 @keyframes ping{{0%{{transform:scale(1);opacity:.55}}100%{{transform:scale(2.6);opacity:0}}}}
-@keyframes wait{{0%,100%{{opacity:.25}}40%{{opacity:1}}}}
+@keyframes sweep{{0%{{transform:translateX(-60px);opacity:0}}15%{{opacity:1}}85%{{opacity:1}}100%{{transform:translateX(60px);opacity:0}}}}
 .g1{{animation:drift1 14s ease-in-out infinite alternate}}
 .g2{{animation:drift2 18s ease-in-out infinite alternate}}
 .ping{{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}}
-.w1{{animation:wait 1.4s ease-in-out infinite}}
-.w2{{animation:wait 1.4s ease-in-out .2s infinite}}
-.w3{{animation:wait 1.4s ease-in-out .4s infinite}}
+.sweep{{animation:sweep 4.5s ease-in-out infinite}}
 """
     status = "available" if available else "coming soon"
     o = svg_open(w, h, f"alias-nudge for {name}: {status}", style)
@@ -452,6 +449,8 @@ def page_header(t, branch, name, sub, available):
         '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">'
         f'<circle cx="2" cy="2" r="1" fill="{t["dot"]}" fill-opacity="{t["dot_op"]}"/></pattern>',
         f'<clipPath id="card"><rect width="{w}" height="{h}" rx="16"/></clipPath>',
+        f'<linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="{t["a1"]}" stop-opacity="0"/>'
+        f'<stop offset=".5" stop-color="{t["a1"]}"/><stop offset="1" stop-color="{t["a2"]}" stop-opacity="0"/></linearGradient>',
         "</defs>",
         '<g clip-path="url(#card)">',
         f'<rect width="{w}" height="{h}" fill="{t["bg"]}"/>',
@@ -468,25 +467,22 @@ def page_header(t, branch, name, sub, available):
     if available:
         o.append(f'<text class="sans" x="{cx}" y="154" text-anchor="middle" font-size="17" '
                  f'fill="{t["text2"]}">{esc(sub)}</text>')
-        pw = 104
-        px = cx - pw / 2
         o += [
-            f'<rect x="{px}" y="172" width="{pw}" height="26" rx="13" fill="{t["okbg"]}" fill-opacity="{t["okbg_op"]}"/>',
-            f'<circle class="ping" cx="{px + 16}" cy="185" r="3.5" fill="{t["ok"]}"/>',
-            f'<circle cx="{px + 16}" cy="185" r="3.5" fill="{t["ok"]}"/>',
-            f'<text class="sans" x="{px + 27}" y="189.5" font-size="13" font-weight="600" fill="{t["ok"]}">Available</text>',
+            f'<circle class="ping" cx="{cx - 50}" cy="183" r="3.2" fill="{t["ok"]}"/>',
+            f'<circle cx="{cx - 50}" cy="183" r="3.2" fill="{t["ok"]}"/>',
+            f'<text class="sans" x="{cx + 7}" y="187" text-anchor="middle" font-size="11.5" font-weight="600" '
+            f'letter-spacing="2.4" fill="{t["ok"]}">AVAILABLE</text>',
+            f'<rect x="{cx - 70}" y="200" width="140" height="1.5" rx=".75" fill="url(#bar)"/>',
         ]
     else:
         o.append(f'<text class="sans" x="{cx}" y="154" text-anchor="middle" font-size="17" '
                  f'fill="{t["text2"]}">The {esc(name)} version is on its way.</text>')
-        pw = 146
-        px = cx - pw / 2
         o += [
-            f'<rect x="{px + .5}" y="172.5" width="{pw - 1}" height="25" rx="12.5" fill="none" stroke="{t["border"]}"/>',
-            f'<text class="sans" x="{px + 16}" y="189.5" font-size="13" font-weight="600" fill="{t["text2"]}">Coming soon</text>',
+            f'<text class="sans" x="{cx}" y="187" text-anchor="middle" font-size="11.5" font-weight="600" '
+            f'letter-spacing="2.4" fill="{t["text2"]}">COMING SOON</text>',
+            f'<rect x="{cx - 70}" y="200" width="140" height="1.5" rx=".75" fill="{t["border"]}"/>',
+            f'<rect class="sweep" x="{cx - 30}" y="199.5" width="60" height="2.5" rx="1.25" fill="url(#bar)"/>',
         ]
-        for i in range(3):
-            o.append(f'<circle class="w{i + 1}" cx="{px + 113 + i * 8}" cy="185" r="2.2" fill="{t["a1"]}"/>')
     o.append("</svg>")
     return "\n".join(o)
 

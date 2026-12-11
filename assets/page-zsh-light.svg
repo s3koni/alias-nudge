@@ -6,13 +6,11 @@
 @keyframes drift1{0%{transform:translate(0,0)}100%{transform:translate(60px,18px)}}
 @keyframes drift2{0%{transform:translate(0,0)}100%{transform:translate(-70px,-16px)}}
 @keyframes ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
-@keyframes wait{0%,100%{opacity:.25}40%{opacity:1}}
+@keyframes sweep{0%{transform:translateX(-60px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(60px);opacity:0}}
 .g1{animation:drift1 14s ease-in-out infinite alternate}
 .g2{animation:drift2 18s ease-in-out infinite alternate}
 .ping{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
-.w1{animation:wait 1.4s ease-in-out infinite}
-.w2{animation:wait 1.4s ease-in-out .2s infinite}
-.w3{animation:wait 1.4s ease-in-out .4s infinite}
+.sweep{animation:sweep 4.5s ease-in-out infinite}
 
 </style>
 <defs>
@@ -21,6 +19,7 @@
 <radialGradient id="glowB"><stop offset="0" stop-color="#7c3aed" stop-opacity="0.14"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
 <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#000000" fill-opacity="0.06"/></pattern>
 <clipPath id="card"><rect width="880" height="230" rx="16"/></clipPath>
+<linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#0284c7" stop-opacity="0"/><stop offset=".5" stop-color="#0284c7"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></linearGradient>
 </defs>
 <g clip-path="url(#card)">
 <rect width="880" height="230" fill="#ffffff"/>
@@ -32,9 +31,7 @@
 <text class="sans" x="440.0" y="62" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="-.4" fill="url(#word)">alias-nudge</text>
 <text class="sans" x="440.0" y="122" text-anchor="middle" font-size="52" font-weight="700" letter-spacing="-1" fill="#1f2328">Zsh</text>
 <text class="sans" x="440.0" y="154" text-anchor="middle" font-size="17" fill="#59636e">The Zsh version is on its way.</text>
-<rect x="367.5" y="172.5" width="145" height="25" rx="12.5" fill="none" stroke="#d0d7de"/>
-<text class="sans" x="383.0" y="189.5" font-size="13" font-weight="600" fill="#59636e">Coming soon</text>
-<circle class="w1" cx="480.0" cy="185" r="2.2" fill="#0284c7"/>
-<circle class="w2" cx="488.0" cy="185" r="2.2" fill="#0284c7"/>
-<circle class="w3" cx="496.0" cy="185" r="2.2" fill="#0284c7"/>
+<text class="sans" x="440.0" y="187" text-anchor="middle" font-size="11.5" font-weight="600" letter-spacing="2.4" fill="#59636e">COMING SOON</text>
+<rect x="370.0" y="200" width="140" height="1.5" rx=".75" fill="#d0d7de"/>
+<rect class="sweep" x="410.0" y="199.5" width="60" height="2.5" rx="1.25" fill="url(#bar)"/>
 </svg>

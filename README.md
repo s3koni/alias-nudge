@@ -46,8 +46,8 @@ Each shell's version lives on its own branch. Select a card to open that branch.
 
 <p align="center">
   <a href="https://github.com/s3koni/alias-nudge/tree/bash"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shell-bash-dark.svg"><img src="assets/shell-bash-light.svg" width="272" alt="Bash with ble.sh: available"></picture></a>
-  <a href="https://github.com/s3koni/alias-nudge/tree/zsh"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shell-zsh-dark.svg"><img src="assets/shell-zsh-light.svg" width="272" alt="Zsh: planned"></picture></a>
-  <a href="https://github.com/s3koni/alias-nudge/tree/fish"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shell-fish-dark.svg"><img src="assets/shell-fish-light.svg" width="272" alt="Fish: planned"></picture></a>
+  <a href="https://github.com/s3koni/alias-nudge/tree/zsh"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shell-zsh-dark.svg"><img src="assets/shell-zsh-light.svg" width="272" alt="Zsh: coming soon"></picture></a>
+  <a href="https://github.com/s3koni/alias-nudge/tree/fish"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shell-fish-dark.svg"><img src="assets/shell-fish-light.svg" width="272" alt="Fish: coming soon"></picture></a>
 </p>
 
 ## Install
@@ -78,7 +78,7 @@ Open a new terminal, type a command you have an alias for, and pause. To update,
 To install with git, load from `~/.bashrc`, or change the settings, see the [Bash documentation](https://github.com/s3koni/alias-nudge/blob/bash/README.md#installation).
 
 <details>
-<summary><b>Zsh</b> &nbsp;<sub>planned</sub></summary>
+<summary><b>Zsh</b> &nbsp;<sub>coming soon</sub></summary>
 <br>
 
 Not available yet. When it's released, it will download from the `zsh` branch:
@@ -90,7 +90,7 @@ https://raw.githubusercontent.com/s3koni/alias-nudge/zsh/<file>
 </details>
 
 <details>
-<summary><b>Fish</b> &nbsp;<sub>planned</sub></summary>
+<summary><b>Fish</b> &nbsp;<sub>coming soon</sub></summary>
 <br>
 
 Not available yet. When it's released, it will download from the `fish` branch:
@@ -112,8 +112,8 @@ https://raw.githubusercontent.com/s3koni/alias-nudge/<branch>/<file>
 | Shell | Branch | Files | Status |
 |---|---|---|---|
 | Bash | [`bash`](https://github.com/s3koni/alias-nudge/tree/bash) | `alias-nudge.bash`, `alias-nudge.conf` | Available |
-| Zsh | [`zsh`](https://github.com/s3koni/alias-nudge/tree/zsh) | | Planned |
-| Fish | [`fish`](https://github.com/s3koni/alias-nudge/tree/fish) | | Planned |
+| Zsh | [`zsh`](https://github.com/s3koni/alias-nudge/tree/zsh) | | Coming soon |
+| Fish | [`fish`](https://github.com/s3koni/alias-nudge/tree/fish) | | Coming soon |
 
 To pin a release, put its tag where the branch name goes. Tags are named per shell, for example `bash-v0.1.0`:
 
