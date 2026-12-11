@@ -243,6 +243,10 @@ ble/function#advice()     { advices+=("$*"); }
 ble-face()                { faces+=("$1"); }
 ble-bind()                { binds+=("$*"); }
 blehook/eval-after-load() { eval -- "$2"; }
+ble/is-function()         { declare -F -- "$1" >/dev/null; }
+declare -a idle=()
+ble/util/idle.push()      { idle+=("$*"); }
+ble/util/idle.cancel()    { local i; for i in "${!idle[@]}"; do [[ ${idle[i]} == "$1" ]] && unset 'idle[i]'; done; return 0; }
 
 _ALIAS_NUDGE_SHOWN[git checkout]=2
 printf '%s\n' "ALIAS_NUDGE_ACCEPT_KEY='M-a'" > "$ALIAS_NUDGE_CONFIG"
@@ -253,6 +257,8 @@ check 'face defined and set'                 eq "${faces[*]::2}" 'alias_nudge:=f
 check 'ATTACH, PRECMD, exec_register hooks'  eq "${hooks[*]::3}" 'ATTACH!=alias_nudge_refresh PRECMD!=_alias_nudge_auto_refresh exec_register!=_alias_nudge_on_exec'
 check 'accept key from config, 3 keymaps'    eq "${binds[*]::3}" "-m emacs -f M-a alias_nudge/accept -m vi_imap -f M-a alias_nudge/accept -m auto_complete -f M-a alias_nudge/accept"
 check 'self-insert advice installed'         eq "${advices[0]-}" 'around ble/widget/auto_complete/self-insert _alias_nudge_ac_self_insert_advice'
+check 'batch-insert advice installed'        eq "${advices[1]-}" '-f after ble/widget/batch-insert _alias_nudge_queue_check'
+check 'append-arg advice installed'          eq "${advices[2]-}" '-f after ble/widget/append-arg _alias_nudge_after_append_arg'
 check 're-sourcing keeps session counts'     eq "${_ALIAS_NUDGE_SHOWN[git checkout]-}" 2
 faces=()
 printf '%s\n' "ALIAS_NUDGE_FACE='fg=red'" > "$ALIAS_NUDGE_CONFIG"
@@ -329,6 +335,11 @@ xp() { # xp LINE: expand LINE; REPLY = result, or (none)
 xcase() { # xcase LINE EXPECTED
   local REPLY; xp "$1"; check "expand: $1" eq "$REPLY" "$2"
 }
+check 'suggestion indexed as written'        eq "${_ALIAS_NUDGE_MAP[g log --oneline]-}" glo
+check '  ...and fully expanded'              eq "${_ALIAS_NUDGE_MAP[git log --oneline]-}" glo
+type_line 'git log --oneline'
+check 'full command suggests nested alias'   eq "$shown_hint" '    -> alias: glo'
+check 'mutual aliases: no self-suggestion'   eq "${_ALIAS_NUDGE_MAP[loopa y x]-none}|${_ALIAS_NUDGE_MAP[loopb x y]-none}" 'none|none'
 xcase 'cleanup'                    'rm -rf ~/tmp'
 xcase 'glo -5'                     'git log --oneline -5'
 xcase 'ls'                         'ls --color=auto'
@@ -468,6 +479,17 @@ ble/function#advice/do() { _ble_edit_str=${_ble_edit_str::_ble_edit_ind} _ble_ed
 _ble_decode_keymap=auto_complete _ble_edit_mark_active=alias_nudge _ble_edit_str='glo -    => git log --oneline -' _ble_edit_ind=5 shown_hint=
 _alias_nudge_ac_self_insert_advice
 check 'key handed back to ble.sh: no re-show' eq "$_ble_edit_str|$shown_hint" 'glo -|'
+check '  ...an idle check is queued once'    eq "${idle[*]}" '_alias_nudge_idle_check'
+_alias_nudge_queue_check                       # e.g. from batch-insert
+check '  ...and not queued twice'            eq "${idle[*]}" '_alias_nudge_idle_check'
+_ble_edit_str='glo -3' _ble_edit_ind=6 _ble_decode_keymap=emacs _ble_edit_mark_active= shown_hint= idle=()
+_alias_nudge_idle_check                        # ble.sh idle: the batch is in
+check 'idle check shows the hint'            eq "$shown_hint" '    => git log --oneline -3'
+_ble_edit_arg=4 idle=(); _alias_nudge_after_append_arg
+check 'numeric argument (M-4): no check'     eq "${#idle[@]}" 0
+_ble_edit_arg= ; _alias_nudge_after_append_arg
+check 'digit typed into the line: check'     eq "${idle[*]}" '_alias_nudge_idle_check'
+idle=()
 unset BLE_VERSION
 
 echo '== keystroke path makes no subshells'

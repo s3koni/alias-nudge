@@ -263,12 +263,25 @@ def run_checks(t):
     # lost or repeated, and Enter must still run exactly what was typed.
     t.type("hi")
     t.key(b" one two three", 1.0)
-    check("a fast burst of keys over the hint arrives intact",
-          t.line().startswith("$ hi one two three") and "threee" not in t.line(),
-          f"screen {t.line()!r}")
+    expect_line(t, "a fast burst of keys over the hint: intact, hint follows",
+                "$ hi one two three    => echo bye one two three")
     t.key(b"\r", 0.8)
     check("  ...and Enter runs it", t.line(t.screen.cursor.y - 1) == "bye one two three",
           f"output line {t.line(t.screen.cursor.y - 1)!r}")
+    t.clear()
+
+    # Keys arriving together on an empty line are inserted as one batch, and
+    # ble.sh skips its idle suggestion pass after that.
+    # (hi was retired by running it above; l1 has not been run yet)
+    t.key(b"cd /tmp && l1", 1.2)
+    expect_line(t, "a burst on an empty line still gets its hint",
+                "$ cd /tmp && l1    => cd /tmp && ls --color=auto -1")
+    t.clear()
+    t.type("alias g='git' glo='g log --oneline'")
+    t.key(b"\r", 0.8)
+    t.clear()
+    t.type("git log --oneline")
+    expect_line(t, "full command suggests the nested alias", "$ git log --oneline    -> alias: glo")
     t.clear()
 
 

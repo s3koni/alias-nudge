@@ -36,7 +36,7 @@ if [ -z "${BASH_VERSION-}" ] || ((BASH_VERSINFO[0] < 4 || BASH_VERSINFO[0] == 4 
   return 1 2>/dev/null || exit 1
 fi
 
-declare -g ALIAS_NUDGE_VERSION=0.2.0
+declare -g ALIAS_NUDGE_VERSION=0.2.1
 
 # Directory of this file, used to find the bundled alias-nudge.conf.
 if [[ ${BASH_SOURCE[0]} == */* ]]; then
@@ -420,25 +420,38 @@ function alias_nudge_refresh {
   _ALIAS_NUDGE_MAP=()
   _ALIAS_NUDGE_PREFIX=()
 
-  local name cur first
+  # Each alias is indexed under its value as written and, if that uses
+  # other aliases, under the command it finally runs: with g=git and
+  # gl='g log --oneline', typing either `g log --oneline` or
+  # `git log --oneline` suggests gl.
+  local name cur first value full
+  local -A _an_used
+  local _an_out _an_cmd
   for name in "${!_ALIAS_NUDGE_ALIASES[@]}"; do
-    _alias_nudge_normalize "${_ALIAS_NUDGE_ALIASES[$name]}"
-    key=$REPLY
-    [[ $key && $key != [@*] ]] || continue
+    value=${_ALIAS_NUDGE_ALIASES[$name]}
+    _an_used=()
+    _alias_nudge_scan "$value" ":$name:" 1 64
+    full=$_an_out
+    for value in "$value" "$full"; do
+      _alias_nudge_normalize "$value"
+      key=$REPLY
+      [[ $key && $key != [@*] ]] || continue
 
-    # Skip self-referential aliases such as `alias ls='ls --color=auto'`.
-    first=${key%% *}
-    [[ $first == "$name" ]] && continue
+      # Skip self-referential aliases such as `alias ls='ls --color=auto'`.
+      first=${key%% *}
+      [[ $first == "$name" ]] && continue
 
-    # An alias that is not shorter than what it expands to saves nothing.
-    ((${#name} < ${#key})) || continue
+      # An alias that is not shorter than what it expands to saves nothing.
+      ((${#name} < ${#key})) || continue
 
-    # Keep the shortest alias per command (ties broken alphabetically).
-    cur=${_ALIAS_NUDGE_MAP[$key]-}
-    if [[ ! $cur ]] || ((${#name} < ${#cur})) ||
-         { ((${#name} == ${#cur})) && [[ $name < $cur ]]; }; then
-      _ALIAS_NUDGE_MAP[$key]=$name
-    fi
+      # Keep the shortest alias per command (ties broken alphabetically).
+      cur=${_ALIAS_NUDGE_MAP[$key]-}
+      if [[ ! $cur ]] || ((${#name} < ${#cur})) ||
+           { ((${#name} == ${#cur})) && [[ $name < $cur ]]; }; then
+        _ALIAS_NUDGE_MAP[$key]=$name
+      fi
+      [[ $full == "$value" ]] && break   # nothing was expanded
+    done
   done
 
   # A suggestion whose alias changed (or that is new) starts counting again.
@@ -681,15 +694,42 @@ function _alias_nudge_ac_self_insert_advice {
   local typed=${_ble_edit_str::_ble_edit_ind}
   ble/function#advice/do
   # If the typed text did not change, the widget dropped the suggestion and
-  # handed the key back to ble.sh, which inserts it later (for instance with
-  # other pending keys).  Showing a hint now would catch that key again, so
-  # leave it: the normal idle pass handles the new line.
-  [[ ${_ble_edit_str::_ble_edit_ind} != "$typed" ]] || return 0
+  # handed the key back to ble.sh, which inserts it later together with
+  # other pending keys.  Showing a hint now would catch that key again, so
+  # check once ble.sh is idle instead.
+  if [[ ${_ble_edit_str::_ble_edit_ind} == "$typed" ]]; then
+    _alias_nudge_queue_check
+    return 0
+  fi
   _alias_nudge_after_ac_self_insert
+}
+
+## _alias_nudge_queue_check
+##   Check the line once ble.sh is idle (no input pending).  ble.sh runs its
+##   own idle suggestion pass, which calls our source, only after a plain
+##   self-insert.  These also insert what you type, but are skipped by it:
+##   - batch-insert: keys that arrive faster than ble.sh handles them
+##     (typing fast, or the first keys of a session) are inserted together;
+##   - append-arg: digits and `-` (as in `gl -3`) are bound to it, and it
+##     inserts them when no numeric argument is pending.
+##   ble.sh redraws the line after idle tasks.
+function _alias_nudge_queue_check {
+  ble/util/idle.cancel _alias_nudge_idle_check
+  ble/util/idle.push _alias_nudge_idle_check
+}
+function _alias_nudge_idle_check {
+  _alias_nudge_after_ac_self_insert
+}
+function _alias_nudge_after_append_arg {
+  [[ ${_ble_edit_arg-} ]] || _alias_nudge_queue_check   # not typing a numeric argument
 }
 
 function _alias_nudge_install_source {
   ble/function#advice around ble/widget/auto_complete/self-insert _alias_nudge_ac_self_insert_advice
+  if ble/is-function ble/util/idle.push; then
+    ble/function#advice -f after ble/widget/batch-insert _alias_nudge_queue_check
+    ble/function#advice -f after ble/widget/append-arg _alias_nudge_after_append_arg
+  fi
 
   local s
   for s in "${_ble_complete_auto_source[@]}"; do

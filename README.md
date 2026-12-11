@@ -54,14 +54,27 @@ $ git status    -> alias: gst                                suggestion: an alia
 
 ## Requirements
 
-- Bash 4.2 or newer. The plugin needs associative arrays and `declare -g`.
-- ble.sh 0.4 or newer, with auto-complete turned on. Auto-complete is on by default (`bleopt complete_auto_complete=1`).
+- **Bash 4.2 or newer.** The plugin needs associative arrays and `declare -g`. Check with `echo $BASH_VERSION`. macOS ships Bash 3.2; install a current one with `brew install bash`.
+- **[ble.sh](https://github.com/akinomyoga/ble.sh) 0.4 or newer**, with auto-complete turned on. Auto-complete is on by default (`bleopt complete_auto_complete=1`). If ble.sh is running, `echo $BLE_VERSION` prints its version. Step 1 below installs it.
 
 ## Installation
 
-Installing takes two steps: get the files, then load the plugin from your shell startup file.
+Installing takes three steps: install ble.sh if you don't have it, get the plugin's files, then load the plugin from your shell startup file.
 
-### 1. Get the files
+### 1. Install ble.sh
+
+Skip this step if `echo $BLE_VERSION` in a new terminal already prints a version.
+
+```bash
+curl -fsSL https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly.tar.xz | tar xJf -
+bash ble-nightly/ble.sh --install ~/.local/share
+rm -rf ble-nightly
+echo 'source -- ~/.local/share/blesh/ble.sh' >> ~/.bashrc
+```
+
+This is ble.sh's own quick install from its nightly build, and needs only `curl`, `tar` and `xz`. To build it from source with git, or to install it from a package manager, see [ble.sh's instructions](https://github.com/akinomyoga/ble.sh#quick-instructions). ble.sh also recommends a slightly different `~/.bashrc` setup, shown under [In `~/.bashrc`](#in-bashrc) below.
+
+### 2. Get the files
 
 Both methods below install the same two files:
 
@@ -92,7 +105,7 @@ mkdir -p ~/.config/alias-nudge
 
 To update, run `git -C ~/.local/share/alias-nudge pull`. Your config in `~/.config` isn't affected.
 
-### 2. Load the plugin
+### 3. Load the plugin
 
 Load it from `~/.blerc` or from `~/.bashrc`. You only need one of the two.
 
@@ -218,12 +231,13 @@ The plugin expands the line the way Bash does, without running anything:
 - **The shortest alias wins.** When several aliases expand to the same command, the plugin suggests the shortest name. Equal lengths are broken alphabetically.
 - **Only an exact, complete match is suggested.** The line must match the whole command, ignoring differences in spacing, and the cursor must be at the end of the line. `git stat` and `git status -s` show nothing for `alias gst='git status'`.
 - **A trailing space hides the suggestion.** If you type `git status ` with a space at the end, you're about to add arguments, so the suggestion stays out of the way.
+- **Nested aliases are suggested by what they finally run.** With `alias g='git'` and `alias gl='g log --oneline'`, typing either `g log --oneline` or `git log --oneline` suggests `gl`.
 - **Both hints can show together.** With `alias ls='ls --color=auto'` and `alias l1='ls -1'`, typing `ls -1` shows `=> ls --color=auto -1    -> alias: l1`.
 
 Both hints:
 
 - **take priority over ble.sh's history suggestion.** Once the line has a hint, it replaces the history suggestion. Lines without a hint, and hints that have reached their limit, leave history suggestions working as normal.
-- **appear only after you type a character.** Recalling a command from history or pasting one does not show a hint.
+- **appear only after you type.** Recalling a command from history does not show one.
 
 ## How it works
 
@@ -235,6 +249,7 @@ When the line has a hint, the plugin calls `ble/complete/auto-complete/enter` to
 |---|---|
 | `blehook/eval-after-load complete` | Registers the source after ble.sh loads its completion module, which happens lazily. |
 | `ble/function#advice around ble/widget/auto_complete/self-insert` | While a suggestion is showing, ble.sh doesn't check the sources again, so this advice does the check after each typed character: when the typed text still matches a history suggestion, when it completes one exactly, and when it is typed over the plugin's own hint. |
+| `ble/function#advice after ble/widget/batch-insert` and `ble/widget/append-arg` | ble.sh runs its suggestion pass only after a plain `self-insert`. Keys that arrive faster than ble.sh handles them are inserted as one batch, and digits and `-` go through `append-arg`, so a line such as `gl -3` would otherwise get no hint. These queue a check with `ble/util/idle.push` for when ble.sh is idle. |
 | `blehook exec_register` | Receives each command line as it's run, and counts it if it matches the hint that was showing. |
 | `blehook ATTACH` | Reads the aliases when ble.sh attaches, after the rest of `~/.bashrc` has defined them. |
 | `blehook PRECMD` | Before each prompt, checks whether any alias was added, removed or redefined, and re-reads them if so. |
@@ -271,6 +286,8 @@ The unit tests run in plain Bash, without ble.sh or a terminal. They use their o
 - that alias text containing `$(...)` or backquotes is shown but never run
 - suggestions: alias parsing, choosing the shortest alias, ignoring spacing, skipping self-referencing aliases, the gap, full matches only, trailing spaces, custom formats
 - replacing a history suggestion with a hint, updating the hint when a key is typed over it, and leaving keys that ble.sh hands back alone
+- queueing an idle check after batched keys and after digits typed into the line, but not while a numeric argument is typed
+- suggesting a nested alias by the command it finally runs
 - counting only lines that are run while their hint is showing, with limits of 1, 2, 3 and unlimited (0)
 - automatic refresh when aliases are added, removed or redefined
 - the ble.sh wiring: source order, face, hooks, the self-insert advice, key bindings, and safe re-sourcing
@@ -278,7 +295,7 @@ The unit tests run in plain Bash, without ble.sh or a terminal. They use their o
 
 ### Live test
 
-`test/live-test.py` runs the plugin in a real interactive Bash with ble.sh, types like a user, and reads the screen back through the [pyte](https://github.com/selectel/pyte) terminal emulator. It uses a temporary home folder, so your own dotfiles and history aren't touched. Its 26 checks cover both hints, Enter running exactly the typed line, the limits, redefinition, `steps`, history suggestions, the accept key, and a burst of keys typed over a hint.
+`test/live-test.py` runs the plugin in a real interactive Bash with ble.sh, types like a user, and reads the screen back through the [pyte](https://github.com/selectel/pyte) terminal emulator. It uses a temporary home folder, so your own dotfiles and history aren't touched. Its 28 checks cover both hints, Enter running exactly the typed line, the limits, redefinition, `steps`, history suggestions, the accept key, nested suggestions, and bursts of keys typed over a hint and on an empty line.
 
 ```bash
 pip install pyte

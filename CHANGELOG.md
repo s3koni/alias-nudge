@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (2026-12-11)
+
+- Fix: no hint appeared when the line ended in a digit or `-` (such as `gl -3`), or when keys arrived faster than ble.sh handled them, as with the first keys typed in a new terminal. ble.sh only runs its suggestion pass after a plain self-insert. The plugin now queues its own check when ble.sh is idle after `batch-insert` and `append-arg`.
+- Nested aliases are now also suggested by the command they finally run. With `alias g='git'` and `alias gl='g log --oneline'`, typing `git log --oneline` suggests `gl`.
+- README: install steps for ble.sh, and how to check the Bash and ble.sh versions.
+
 ## 0.2.0 (2026-12-11)
 
 - **New: expansion hint.** When the line contains an alias, a muted hint shows what Bash will actually run, for example `$ gl -3    => git log --oneline -3`. It is meant to catch aliases that hide something you didn't expect.
