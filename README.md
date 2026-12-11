@@ -1,13 +1,39 @@
-# alias-nudge for Bash
+<div align="center">
 
-[![CI](https://github.com/s3koni/alias-nudge/actions/workflows/ci.yml/badge.svg?branch=bash)](https://github.com/s3koni/alias-nudge/actions/workflows/ci.yml?query=branch%3Abash)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s3koni/alias-nudge/main/assets/page-bash-dark.svg">
+  <img src="https://raw.githubusercontent.com/s3koni/alias-nudge/main/assets/page-bash-light.svg" width="880" alt="alias-nudge for Bash with ble.sh: available">
+</picture>
 
-alias-nudge reminds you about aliases you already have. When the line you've typed is exactly what one of your aliases expands to, a muted hint appears to the right of the command:
+<p>
+  <a href="https://github.com/s3koni/alias-nudge"><b>Overview</b></a>
+  &nbsp;&nbsp;/&nbsp;&nbsp;
+  <b>Bash</b>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/s3koni/alias-nudge/tree/zsh">Zsh</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/s3koni/alias-nudge/tree/fish">Fish</a>
+</p>
 
-![Typing "git status" shows a grey italic hint "-> alias: gst" after the command](docs/demo.svg)
+<p>
+  <a href="https://github.com/s3koni/alias-nudge/actions/workflows/ci.yml?query=branch%3Abash"><img src="https://img.shields.io/github/actions/workflow/status/s3koni/alias-nudge/ci.yml?branch=bash&style=flat-square&label=tests" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7c3aed?style=flat-square" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/bash-4.2%2B-0284c7?style=flat-square" alt="Bash 4.2 or newer">
+  <img src="https://img.shields.io/badge/ble.sh-0.4%2B-0284c7?style=flat-square" alt="ble.sh 0.4 or newer">
+</p>
 
-This is the Bash version, a pure-Bash plugin for [ble.sh](https://github.com/akinomyoga/ble.sh), on the `bash` branch. For an overview and the versions for other shells, see the [`main` branch](https://github.com/s3koni/alias-nudge).
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s3koni/alias-nudge/main/assets/demo-dark.svg">
+  <img src="https://raw.githubusercontent.com/s3koni/alias-nudge/main/assets/demo-light.svg" width="880" alt="Animated demo: typing git status shows a grey hint '-> alias: gst'. Pressing Enter runs git status as typed. Typing it again shows no hint.">
+</picture>
+
+</div>
+
+## About
+
+alias-nudge reminds you about aliases you already have. When the line you've typed is exactly what one of your aliases expands to, a muted hint appears to the right of the command. This page covers the Bash version, a pure-Bash plugin for [ble.sh](https://github.com/akinomyoga/ble.sh). The [overview](https://github.com/s3koni/alias-nudge) has the other shells.
 
 - **The hint is only visual.** Enter runs exactly what you typed, and any other key dismisses the hint. Hint text never ends up in your command.
 - **Hints stop once you've acted on them.** A hint counts only when you run the command while it's showing. After the number of runs you choose (1 by default), that hint doesn't appear again for the rest of the session.
@@ -178,8 +204,8 @@ Each shell has its own branch, because plugin managers expect a shell's files at
 |---|---|---|
 | [`main`](https://github.com/s3koni/alias-nudge) | Overview and downloads for every shell | |
 | [`bash`](https://github.com/s3koni/alias-nudge/tree/bash) | Bash with ble.sh (this branch) | Available |
-| [`zsh`](https://github.com/s3koni/alias-nudge/tree/zsh) | Zsh | Planned |
-| [`fish`](https://github.com/s3koni/alias-nudge/tree/fish) | Fish | Planned |
+| [`zsh`](https://github.com/s3koni/alias-nudge/tree/zsh) | Zsh | Coming soon |
+| [`fish`](https://github.com/s3koni/alias-nudge/tree/fish) | Fish | Coming soon |
 
 The shell branches don't share history or code, only the idea and the setting names (`ALIAS_NUDGE_*`).
 
@@ -214,7 +240,9 @@ make -C ble.sh
 python3 test/live-test.py --blesh ble.sh/out/ble.sh
 ```
 
-Add `--screenshot docs/demo.svg` to regenerate the screenshot at the top of this README.
+With `--screenshot docs/demo.svg`, it also saves a capture of the real screen. This is the latest one:
+
+<img src="docs/demo.svg" alt="Real capture from the live test: typing git status in ble.sh shows the grey italic hint '-> alias: gst'">
 
 ### CI
 
@@ -227,3 +255,7 @@ GitHub Actions runs on every push and pull request:
 ## License
 
 [MIT](LICENSE)
+
+<br>
+
+<p align="center"><a href="https://github.com/s3koni/alias-nudge">Back to the alias-nudge overview</a></p>
