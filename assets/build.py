@@ -193,8 +193,9 @@ def demo(t):
     s2_hint_a, s2_hint_b = "=> git log --oneline", "=> git log --oneline -2"
     s2_hint_a_at, s2_hint_b_at, t_enter = 5.9, 7.9, 9.6
     t_out = t_enter + 0.15
-    out_lines = [("a1f9c3e", "Show what aliases expand to as you type"),
-                 ("df859e4", "Style the README as a child page")]
+    # Output of `git log --oneline -2` in a made-up project.
+    out_lines = [("3e7b1d2", "Add pagination to the orders page"),
+                 ("9c04f6a", "Fix date parsing in invoice export")]
     # Scene 3: the alias suggestion for a command typed in full.
     t_prompt2, s3_text, s3_at, s3_hint_at = 10.25, "git status", 10.9, 12.5
     s3_hint = "-> alias: gst"
