@@ -1,0 +1,5 @@
+# Project-wide exceptions, all deliberate:
+#   SC1007  `a= b=` (assign several empty variables on one line) is the ble.sh style.
+#   SC2034  Variables are read by ble.sh or set from the config file.
+#   SC2154  Variables such as _ble_edit_str are defined by ble.sh.
+disable=SC1007,SC2034,SC2154

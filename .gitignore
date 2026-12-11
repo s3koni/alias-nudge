@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# local ble.sh checkout for the live test
+/ble.sh/

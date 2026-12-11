@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck -s bash alias-nudge.bash alias-nudge.conf test/test-alias-nudge.bash
+
+  unit:
+    name: unit (bash ${{ matrix.bash }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        bash: ['4.2', '4.3', '4.4', '5.0', '5.1', '5.2', '5.3']
+    steps:
+      - uses: actions/checkout@v4
+      # Run inside the official bash image for each version.  (JavaScript
+      # actions can't run in these Alpine images, so docker is called directly.)
+      - run: docker run --rm -v "$PWD:/src" -w /src "bash:${{ matrix.bash }}" bash test/test-alias-nudge.bash
+
+  live:
+    name: live (ble.sh master)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyte
+      - run: sudo apt-get install -y gawk
+      - name: Build ble.sh
+        run: |
+          git clone --recursive --depth 1 --shallow-submodules https://github.com/akinomyoga/ble.sh.git "$RUNNER_TEMP/ble.sh"
+          make -C "$RUNNER_TEMP/ble.sh"
+      - run: python3 test/live-test.py --blesh "$RUNNER_TEMP/ble.sh/out/ble.sh"
