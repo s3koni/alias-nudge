@@ -1,26 +1,42 @@
-# alias-nudge for Zsh
+<div align="center">
 
-This branch will hold the Zsh version of alias-nudge. **It isn't written yet.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s3koni/alias-nudge/main/assets/page-zsh-dark.svg">
+  <img src="https://raw.githubusercontent.com/s3koni/alias-nudge/main/assets/page-zsh-light.svg" width="880" alt="alias-nudge for Zsh: coming soon">
+</picture>
 
-alias-nudge reminds you about aliases you already have: when the line you've typed is exactly what one of your aliases expands to, a muted hint appears to the right of the command.
+<p>
+  <a href="https://github.com/s3koni/alias-nudge"><b>Overview</b></a>
+  &nbsp;&nbsp;/&nbsp;&nbsp;
+  <a href="https://github.com/s3koni/alias-nudge/tree/bash">Bash</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <b>Zsh</b>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/s3koni/alias-nudge/tree/fish">Fish</a>
+</p>
 
-- For an overview and the versions for other shells, see the [`main` branch](https://github.com/s3koni/alias-nudge).
-- The Bash version (for [ble.sh](https://github.com/akinomyoga/ble.sh)) is available on the [`bash` branch](https://github.com/s3koni/alias-nudge/tree/bash).
+</div>
+
+## Coming soon
+
+The Zsh version of alias-nudge isn't released yet. When it is, this page will have its installation steps and settings.
+
+alias-nudge reminds you about aliases you already have: when the line you've typed is exactly what one of your aliases expands to, a muted hint appears to the right of the command. You can see it working in the [overview](https://github.com/s3koni/alias-nudge), and use it today with [Bash and ble.sh](https://github.com/s3koni/alias-nudge/tree/bash).
 
 ## Download
 
-When this version is released, its files will download from this branch:
+Once released, the Zsh version's files will download from this branch:
 
 ```text
 https://raw.githubusercontent.com/s3koni/alias-nudge/zsh/<file>
 ```
 
-## Plan
-
-- Same behaviour and setting names (`ALIAS_NUDGE_*`) as the Bash version, where Zsh allows.
-- Files at the root of this branch, so Zsh plugin managers can install from it.
-- Releases tagged `zsh-v<version>`, for example `zsh-v0.1.0`.
+Releases will be tagged `zsh-v<version>`, for example `zsh-v0.1.0`.
 
 ## License
 
 [MIT](LICENSE)
+
+<br>
+
+<p align="center"><a href="https://github.com/s3koni/alias-nudge">Back to the alias-nudge overview</a></p>
