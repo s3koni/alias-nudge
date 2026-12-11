@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="880" alt="alias-nudge: quiet reminders for the aliases you already have">
+  <img src="assets/hero-light.svg" width="880" alt="alias-nudge: see what your aliases really run, as you type. Typing the alias update shows '=> curl -fsSL https://get.example.sh | sh'.">
 </picture>
 
 <p>
@@ -26,18 +26,28 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg">
-  <img src="assets/demo-light.svg" width="880" alt="Animated demo: typing git status shows a grey hint '-> alias: gst'. Pressing Enter runs git status as typed. Typing it again shows no hint.">
+  <img src="assets/demo-light.svg" width="880" alt="Animated demo. Typing the alias update shows a grey hint '=> curl -fsSL https://get.example.sh | sh', revealing what it really runs. Typing gl shows '=> git log --oneline', following the nested alias g; adding -2 updates it to '=> git log --oneline -2', and Enter runs it. Typing git status in full shows '-> alias: gst'.">
 </picture>
 
 </div>
 
 ## Why alias-nudge
 
-You set up aliases to save keystrokes, then muscle memory keeps typing the long version. alias-nudge notices when the line you've typed is exactly what one of your aliases expands to, and shows the alias quietly beside it. It never changes what you typed, and once you've run the command, it stops reminding you about it for the rest of the session.
+An alias can hide anything. It might come from a dotfile you inherited, a project's setup script, a snippet you copied, or something you wrote years ago and forgot. `update` might pipe a script from the internet into `sh`. `ls` might not run `ls` at all. You can't tell from the name, and Bash won't show you before it runs.
+
+alias-nudge shows you, quietly, as you type. When the line contains an alias, a muted hint beside the cursor shows the line as Bash will actually run it, with nested aliases followed all the way to the real command. It also works the other way round: type a command in full that one of your aliases already covers, and it names the alias.
+
+The hint is only ever drawn, never typed or run, and Enter runs exactly what you wrote. Once you've run an alias, its hint rests for the rest of the session. If the alias is redefined, by you or by something you sourced, you see the new expansion straight away.
+
+```text
+$ update    => curl -fsSL https://get.example.sh | sh
+$ gl -2    => git log --oneline -2
+$ git status    -> alias: gst
+```
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/features-dark.svg">
-  <img src="assets/features-light.svg" width="880" alt="Purely visual: the hint is drawn, never typed. Retires itself: after you run the command, the hint stays quiet for the session. Stays out of your way: configurable position, text and colour. No cost per keystroke: aliases are indexed once.">
+  <img src="assets/features-light.svg" width="880" alt="Shows what really runs: aliases are expanded as you type, nested ones followed to the real command. Purely visual: the hint is drawn, never typed or run; Enter runs exactly the line you wrote. Retires itself: run an alias and its hint rests for the session; redefine it, and you see the new one. Stays out of your way: final command or every step, position, text and colour; no subshells while you type.">
 </picture>
 
 ## Choose your shell
@@ -73,7 +83,7 @@ curl -fsSL https://raw.githubusercontent.com/s3koni/alias-nudge/bash/alias-nudge
 source ~/.local/share/alias-nudge/alias-nudge.bash
 ```
 
-Open a new terminal, type a command you have an alias for, and pause. To update, run step 1 again: it replaces the plugin and keeps your config.
+Open a new terminal, type one of your aliases, and pause. To update, run step 1 again: it replaces the plugin and keeps your config.
 
 To install with git, load from `~/.bashrc`, or change the settings, see the [Bash documentation](https://github.com/s3koni/alias-nudge/blob/bash/README.md#installation).
 
@@ -115,10 +125,11 @@ https://raw.githubusercontent.com/s3koni/alias-nudge/<branch>/<file>
 | Zsh | [`zsh`](https://github.com/s3koni/alias-nudge/tree/zsh) | | Coming soon |
 | Fish | [`fish`](https://github.com/s3koni/alias-nudge/tree/fish) | | Coming soon |
 
-To pin a release, put its tag where the branch name goes. Tags are named per shell, for example `bash-v0.1.0`:
+To pin a release, put its tag where the branch name goes. Tags are named per shell, for example `bash-v0.2.0`:
 
 ```text
-https://raw.githubusercontent.com/s3koni/alias-nudge/bash-v0.1.0/alias-nudge.bash
+https://raw.githubusercontent.com/s3koni/alias-nudge/bash-v0.2.0/alias-nudge.bash
+https://raw.githubusercontent.com/s3koni/alias-nudge/bash-v0.2.0/alias-nudge.conf
 ```
 
 ## How the repository is organised

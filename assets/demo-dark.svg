@@ -1,71 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="368" viewBox="0 0 880 368" role="img" aria-label="Animated demo: typing git status shows the hint &#x27;-&gt; alias: gst&#x27;; after running the command, the hint no longer appears">
-<title>Animated demo: typing git status shows the hint &#x27;-&gt; alias: gst&#x27;; after running the command, the hint no longer appears</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="368" viewBox="0 0 880 368" role="img" aria-label="Animated demo: typing the alias update shows &#x27;=&gt; curl -fsSL https://get.example.sh | sh&#x27;; typing gl -2 shows &#x27;=&gt; git log --oneline -2&#x27;, following the nested alias g; typing git status shows &#x27;-&gt; alias: gst&#x27;">
+<title>Animated demo: typing the alias update shows &#x27;=&gt; curl -fsSL https://get.example.sh | sh&#x27;; typing gl -2 shows &#x27;=&gt; git log --oneline -2&#x27;, following the nested alias g; typing git status shows &#x27;-&gt; alias: gst&#x27;</title>
 <style>
 .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif} .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace}
-@keyframes k1{0.000%{opacity:0} 7.273%{opacity:1} 100.000%{opacity:1}}
-.k1{animation:k1 11.0s step-end infinite}
-@keyframes k2{0.000%{opacity:0} 8.273%{opacity:1} 100.000%{opacity:1}}
-.k2{animation:k2 11.0s step-end infinite}
-@keyframes k3{0.000%{opacity:0} 9.273%{opacity:1} 100.000%{opacity:1}}
-.k3{animation:k3 11.0s step-end infinite}
-@keyframes k4{0.000%{opacity:0} 11.273%{opacity:1} 100.000%{opacity:1}}
-.k4{animation:k4 11.0s step-end infinite}
-@keyframes k5{0.000%{opacity:0} 12.273%{opacity:1} 100.000%{opacity:1}}
-.k5{animation:k5 11.0s step-end infinite}
-@keyframes k6{0.000%{opacity:0} 13.273%{opacity:1} 100.000%{opacity:1}}
-.k6{animation:k6 11.0s step-end infinite}
-@keyframes k7{0.000%{opacity:0} 14.273%{opacity:1} 100.000%{opacity:1}}
-.k7{animation:k7 11.0s step-end infinite}
-@keyframes k8{0.000%{opacity:0} 15.273%{opacity:1} 100.000%{opacity:1}}
-.k8{animation:k8 11.0s step-end infinite}
-@keyframes k9{0.000%{opacity:0} 16.273%{opacity:1} 100.000%{opacity:1}}
-.k9{animation:k9 11.0s step-end infinite}
-@keyframes k10{0.000%{opacity:0} 47.727%{opacity:1} 100.000%{opacity:1}}
-.k10{animation:k10 11.0s step-end infinite}
-@keyframes k11{0.000%{opacity:0} 54.545%{opacity:1} 100.000%{opacity:1}}
-.k11{animation:k11 11.0s step-end infinite}
-@keyframes k12{0.000%{opacity:0} 55.545%{opacity:1} 100.000%{opacity:1}}
-.k12{animation:k12 11.0s step-end infinite}
-@keyframes k13{0.000%{opacity:0} 56.545%{opacity:1} 100.000%{opacity:1}}
-.k13{animation:k13 11.0s step-end infinite}
-@keyframes k14{0.000%{opacity:0} 58.545%{opacity:1} 100.000%{opacity:1}}
-.k14{animation:k14 11.0s step-end infinite}
-@keyframes k15{0.000%{opacity:0} 59.545%{opacity:1} 100.000%{opacity:1}}
-.k15{animation:k15 11.0s step-end infinite}
-@keyframes k16{0.000%{opacity:0} 60.545%{opacity:1} 100.000%{opacity:1}}
-.k16{animation:k16 11.0s step-end infinite}
-@keyframes k17{0.000%{opacity:0} 61.545%{opacity:1} 100.000%{opacity:1}}
-.k17{animation:k17 11.0s step-end infinite}
-@keyframes k18{0.000%{opacity:0} 62.545%{opacity:1} 100.000%{opacity:1}}
-.k18{animation:k18 11.0s step-end infinite}
-@keyframes k19{0.000%{opacity:0} 63.545%{opacity:1} 100.000%{opacity:1}}
-.k19{animation:k19 11.0s step-end infinite}
-@keyframes k20{0.000%{opacity:0;transform:translateX(-6px)} 20.000%{opacity:0;transform:translateX(-6px)} 23.182%{opacity:1;transform:translateX(0)} 41.636%{opacity:1;transform:translateX(0)} 41.818%{opacity:0;transform:translateX(0)} 100.000%{opacity:0;transform:translateX(0)}}
-.k20{animation:k20 11.0s linear infinite}
-@keyframes k21{0.000%{opacity:0} 43.182%{opacity:1} 100.000%{opacity:1}}
-.k21{animation:k21 11.0s step-end infinite}
-@keyframes k22{0.000%{opacity:0} 44.091%{opacity:1} 100.000%{opacity:1}}
-.k22{animation:k22 11.0s step-end infinite}
-@keyframes k23{0.000%{transform:translate(108.36px,0px)} 7.273%{transform:translate(117.39px,0px)} 8.273%{transform:translate(126.42px,0px)} 9.273%{transform:translate(135.45px,0px)} 10.273%{transform:translate(144.48px,0px)} 11.273%{transform:translate(153.51px,0px)} 12.273%{transform:translate(162.54px,0px)} 13.273%{transform:translate(171.57px,0px)} 14.273%{transform:translate(180.60px,0px)} 15.273%{transform:translate(189.63px,0px)} 16.273%{transform:translate(198.66px,0px)} 41.818%{transform:translate(0.00px,28px)} 47.727%{transform:translate(108.36px,84px)} 54.545%{transform:translate(117.39px,84px)} 55.545%{transform:translate(126.42px,84px)} 56.545%{transform:translate(135.45px,84px)} 57.545%{transform:translate(144.48px,84px)} 58.545%{transform:translate(153.51px,84px)} 59.545%{transform:translate(162.54px,84px)} 60.545%{transform:translate(171.57px,84px)} 61.545%{transform:translate(180.60px,84px)} 62.545%{transform:translate(189.63px,84px)} 63.545%{transform:translate(198.66px,84px)} 100.000%{transform:translate(198.66px,84px)}}
-.k23{animation:k23 11.0s step-end infinite}
-@keyframes k24{0.000%{fill:#161b22;stroke:#2a313b} 39.091%{fill:#a78bfa;stroke:#a78bfa} 42.273%{fill:#161b22;stroke:#2a313b} 100.000%{fill:#161b22;stroke:#2a313b}}
-.k24{animation:k24 11.0s step-end infinite}
-@keyframes k25{0.000%{fill:#9da7b3} 39.091%{fill:#ffffff} 42.273%{fill:#9da7b3} 100.000%{fill:#9da7b3}}
-.k25{animation:k25 11.0s step-end infinite}
-@keyframes k26{0.000%{opacity:0} 2.273%{opacity:1} 94.545%{opacity:1} 98.182%{opacity:0} 100.000%{opacity:0}}
-.k26{animation:k26 11.0s linear infinite}
-@keyframes k27{0.000%{transform:scaleX(0);opacity:1} 0.000%{transform:scaleX(0);opacity:1} 20.000%{transform:scaleX(1);opacity:1} 94.545%{transform:scaleX(1);opacity:1} 98.182%{transform:scaleX(1);opacity:0} 100.000%{transform:scaleX(0);opacity:0}}
-.k27{animation:k27 11.0s linear infinite}
-@keyframes k28{0.000%{opacity:0} 2.727%{opacity:1} 18.636%{opacity:1} 21.364%{opacity:0} 100.000%{opacity:0}}
-.k28{animation:k28 11.0s linear infinite}
-@keyframes k29{0.000%{transform:scaleX(0);opacity:1} 20.000%{transform:scaleX(0);opacity:1} 42.727%{transform:scaleX(1);opacity:1} 94.545%{transform:scaleX(1);opacity:1} 98.182%{transform:scaleX(1);opacity:0} 100.000%{transform:scaleX(0);opacity:0}}
-.k29{animation:k29 11.0s linear infinite}
-@keyframes k30{0.000%{opacity:0} 20.000%{opacity:0} 22.727%{opacity:1} 41.364%{opacity:1} 44.091%{opacity:0} 100.000%{opacity:0}}
-.k30{animation:k30 11.0s linear infinite}
-@keyframes k31{0.000%{transform:scaleX(0);opacity:1} 42.727%{transform:scaleX(0);opacity:1} 94.545%{transform:scaleX(1);opacity:1} 94.545%{transform:scaleX(1);opacity:1} 98.182%{transform:scaleX(1);opacity:0} 100.000%{transform:scaleX(0);opacity:0}}
-.k31{animation:k31 11.0s linear infinite}
-@keyframes k32{0.000%{opacity:0} 42.727%{opacity:0} 45.455%{opacity:1} 93.182%{opacity:1} 95.909%{opacity:0} 100.000%{opacity:0}}
-.k32{animation:k32 11.0s linear infinite}
+@keyframes k1{0.000%{opacity:0} 3.529%{opacity:1} 27.059%{opacity:0} 100.000%{opacity:0}}
+.k1{animation:k1 17.0s step-end infinite}
+@keyframes k2{0.000%{opacity:0} 4.176%{opacity:1} 27.059%{opacity:0} 100.000%{opacity:0}}
+.k2{animation:k2 17.0s step-end infinite}
+@keyframes k3{0.000%{opacity:0} 4.824%{opacity:1} 27.059%{opacity:0} 100.000%{opacity:0}}
+.k3{animation:k3 17.0s step-end infinite}
+@keyframes k4{0.000%{opacity:0} 5.471%{opacity:1} 27.059%{opacity:0} 100.000%{opacity:0}}
+.k4{animation:k4 17.0s step-end infinite}
+@keyframes k5{0.000%{opacity:0} 6.118%{opacity:1} 27.059%{opacity:0} 100.000%{opacity:0}}
+.k5{animation:k5 17.0s step-end infinite}
+@keyframes k6{0.000%{opacity:0} 6.765%{opacity:1} 27.059%{opacity:0} 100.000%{opacity:0}}
+.k6{animation:k6 17.0s step-end infinite}
+@keyframes k7{0.000%{opacity:0;transform:translateX(-6px)} 11.176%{opacity:0;transform:translateX(-6px)} 13.235%{opacity:1;transform:translateX(0)} 26.941%{opacity:1;transform:translateX(0)} 27.059%{opacity:0;transform:translateX(0)} 100.000%{opacity:0;transform:translateX(0)}}
+.k7{animation:k7 17.0s linear infinite}
+@keyframes k8{0.000%{opacity:0} 31.176%{opacity:1} 100.000%{opacity:1}}
+.k8{animation:k8 17.0s step-end infinite}
+@keyframes k9{0.000%{opacity:0} 31.824%{opacity:1} 100.000%{opacity:1}}
+.k9{animation:k9 17.0s step-end infinite}
+@keyframes k10{0.000%{opacity:0} 43.588%{opacity:1} 100.000%{opacity:1}}
+.k10{animation:k10 17.0s step-end infinite}
+@keyframes k11{0.000%{opacity:0} 44.235%{opacity:1} 100.000%{opacity:1}}
+.k11{animation:k11 17.0s step-end infinite}
+@keyframes k12{0.000%{opacity:0;transform:translateX(-6px)} 34.706%{opacity:0;transform:translateX(-6px)} 36.765%{opacity:1;transform:translateX(0)} 42.824%{opacity:1;transform:translateX(0)} 42.941%{opacity:0;transform:translateX(0)} 100.000%{opacity:0;transform:translateX(0)}}
+.k12{animation:k12 17.0s linear infinite}
+@keyframes k13{0.000%{opacity:0;transform:translateX(-6px)} 46.471%{opacity:0;transform:translateX(-6px)} 48.529%{opacity:1;transform:translateX(0)} 56.353%{opacity:1;transform:translateX(0)} 56.471%{opacity:0;transform:translateX(0)} 100.000%{opacity:0;transform:translateX(0)}}
+.k13{animation:k13 17.0s linear infinite}
+@keyframes k14{0.000%{opacity:0} 57.353%{opacity:1} 100.000%{opacity:1}}
+.k14{animation:k14 17.0s step-end infinite}
+@keyframes k15{0.000%{opacity:0} 57.941%{opacity:1} 100.000%{opacity:1}}
+.k15{animation:k15 17.0s step-end infinite}
+@keyframes k16{0.000%{opacity:0} 60.294%{opacity:1} 100.000%{opacity:1}}
+.k16{animation:k16 17.0s step-end infinite}
+@keyframes k17{0.000%{opacity:0} 64.118%{opacity:1} 100.000%{opacity:1}}
+.k17{animation:k17 17.0s step-end infinite}
+@keyframes k18{0.000%{opacity:0} 64.765%{opacity:1} 100.000%{opacity:1}}
+.k18{animation:k18 17.0s step-end infinite}
+@keyframes k19{0.000%{opacity:0} 65.412%{opacity:1} 100.000%{opacity:1}}
+.k19{animation:k19 17.0s step-end infinite}
+@keyframes k20{0.000%{opacity:0} 66.706%{opacity:1} 100.000%{opacity:1}}
+.k20{animation:k20 17.0s step-end infinite}
+@keyframes k21{0.000%{opacity:0} 67.353%{opacity:1} 100.000%{opacity:1}}
+.k21{animation:k21 17.0s step-end infinite}
+@keyframes k22{0.000%{opacity:0} 68.000%{opacity:1} 100.000%{opacity:1}}
+.k22{animation:k22 17.0s step-end infinite}
+@keyframes k23{0.000%{opacity:0} 68.647%{opacity:1} 100.000%{opacity:1}}
+.k23{animation:k23 17.0s step-end infinite}
+@keyframes k24{0.000%{opacity:0} 69.294%{opacity:1} 100.000%{opacity:1}}
+.k24{animation:k24 17.0s step-end infinite}
+@keyframes k25{0.000%{opacity:0} 69.941%{opacity:1} 100.000%{opacity:1}}
+.k25{animation:k25 17.0s step-end infinite}
+@keyframes k26{0.000%{opacity:0;transform:translateX(-6px)} 73.529%{opacity:0;transform:translateX(-6px)} 75.588%{opacity:1;transform:translateX(0)} 100.000%{opacity:1;transform:translateX(0)}}
+.k26{animation:k26 17.0s linear infinite}
+@keyframes k27{0.000%{transform:translate(108.36px,0px)} 3.529%{transform:translate(117.39px,0px)} 4.176%{transform:translate(126.42px,0px)} 4.824%{transform:translate(135.45px,0px)} 5.471%{transform:translate(144.48px,0px)} 6.118%{transform:translate(153.51px,0px)} 6.765%{transform:translate(162.54px,0px)} 27.059%{transform:translate(108.36px,0px)} 31.176%{transform:translate(117.39px,0px)} 31.824%{transform:translate(126.42px,0px)} 42.941%{transform:translate(135.45px,0px)} 43.588%{transform:translate(144.48px,0px)} 44.235%{transform:translate(153.51px,0px)} 56.471%{transform:translate(0.00px,28px)} 60.294%{transform:translate(108.36px,84px)} 64.118%{transform:translate(117.39px,84px)} 64.765%{transform:translate(126.42px,84px)} 65.412%{transform:translate(135.45px,84px)} 66.059%{transform:translate(144.48px,84px)} 66.706%{transform:translate(153.51px,84px)} 67.353%{transform:translate(162.54px,84px)} 68.000%{transform:translate(171.57px,84px)} 68.647%{transform:translate(180.60px,84px)} 69.294%{transform:translate(189.63px,84px)} 69.941%{transform:translate(198.66px,84px)} 100.000%{transform:translate(198.66px,84px)}}
+.k27{animation:k27 17.0s step-end infinite}
+@keyframes k28{0.000%{fill:#161b22;stroke:#2a313b} 25.294%{fill:#a78bfa;stroke:#a78bfa} 27.353%{fill:#161b22;stroke:#2a313b} 54.706%{fill:#a78bfa;stroke:#a78bfa} 56.765%{fill:#161b22;stroke:#2a313b} 100.000%{fill:#161b22;stroke:#2a313b}}
+.k28{animation:k28 17.0s step-end infinite}
+@keyframes k29{0.000%{opacity:1;fill:#9da7b3} 25.294%{opacity:1;fill:#ffffff} 27.353%{opacity:1;fill:#9da7b3} 27.359%{opacity:0} 100.000%{opacity:0}}
+.k29{animation:k29 17.0s step-end infinite}
+@keyframes k30{0.000%{opacity:0;fill:#9da7b3} 27.353%{opacity:1;fill:#9da7b3} 54.706%{opacity:1;fill:#ffffff} 56.765%{opacity:1;fill:#9da7b3} 56.765%{opacity:1;fill:#9da7b3} 100.000%{opacity:1;fill:#9da7b3}}
+.k30{animation:k30 17.0s step-end infinite}
+@keyframes k31{0.000%{opacity:0} 1.471%{opacity:1} 95.882%{opacity:1} 98.235%{opacity:0} 100.000%{opacity:0}}
+.k31{animation:k31 17.0s linear infinite}
+@keyframes k32{0.000%{transform:scaleX(0);opacity:1} 0.000%{transform:scaleX(0);opacity:1} 28.235%{transform:scaleX(1);opacity:1} 95.882%{transform:scaleX(1);opacity:1} 98.235%{transform:scaleX(1);opacity:0} 100.000%{transform:scaleX(0);opacity:0}}
+.k32{animation:k32 17.0s linear infinite}
+@keyframes k33{0.000%{opacity:0} 1.765%{opacity:1} 27.353%{opacity:1} 29.118%{opacity:0} 100.000%{opacity:0}}
+.k33{animation:k33 17.0s linear infinite}
+@keyframes k34{0.000%{transform:scaleX(0);opacity:1} 28.235%{transform:scaleX(0);opacity:1} 59.412%{transform:scaleX(1);opacity:1} 95.882%{transform:scaleX(1);opacity:1} 98.235%{transform:scaleX(1);opacity:0} 100.000%{transform:scaleX(0);opacity:0}}
+.k34{animation:k34 17.0s linear infinite}
+@keyframes k35{0.000%{opacity:0} 28.235%{opacity:0} 30.000%{opacity:1} 58.529%{opacity:1} 60.294%{opacity:0} 100.000%{opacity:0}}
+.k35{animation:k35 17.0s linear infinite}
+@keyframes k36{0.000%{transform:scaleX(0);opacity:1} 59.412%{transform:scaleX(0);opacity:1} 95.882%{transform:scaleX(1);opacity:1} 95.882%{transform:scaleX(1);opacity:1} 98.235%{transform:scaleX(1);opacity:0} 100.000%{transform:scaleX(0);opacity:0}}
+.k36{animation:k36 17.0s linear infinite}
+@keyframes k37{0.000%{opacity:0} 59.412%{opacity:0} 61.176%{opacity:1} 95.000%{opacity:1} 96.765%{opacity:0} 100.000%{opacity:0}}
+.k37{animation:k37 17.0s linear infinite}
 @keyframes blinkk{0%,49%{opacity:1}50%,100%{opacity:0}}
 .blink{animation:blinkk 1.06s infinite}
 .seg{transform-box:fill-box;transform-origin:left center}
@@ -82,41 +92,46 @@
 <circle cx="78" cy="50.0" r="5.5" fill="#3d444d"/>
 <circle cx="96" cy="50.0" r="5.5" fill="#3d444d"/>
 <text class="sans" x="440.0" y="55" text-anchor="middle" font-size="12.5" fill="#9da7b3">bash  ·  ble.sh  ·  alias-nudge</text>
-<g class="k26">
+<g class="k31">
 <text class="mono " y="106" font-size="15" xml:space="preserve"><tspan x="66.00 75.03 84.06 93.09 102.12 111.15 120.18 129.21 138.24" fill="#7dd3fc">~/project</tspan><tspan x="156.30" fill="#e6edf3">$</tspan></text>
-<text class="mono k1" x="174.36" y="106" font-size="15" fill="#7ee787">g</text>
-<text class="mono k2" x="183.39" y="106" font-size="15" fill="#7ee787">i</text>
-<text class="mono k3" x="192.42" y="106" font-size="15" fill="#7ee787">t</text>
-<text class="mono k4" x="210.48" y="106" font-size="15" fill="#e6edf3">s</text>
-<text class="mono k5" x="219.51" y="106" font-size="15" fill="#e6edf3">t</text>
-<text class="mono k6" x="228.54" y="106" font-size="15" fill="#e6edf3">a</text>
-<text class="mono k7" x="237.57" y="106" font-size="15" fill="#e6edf3">t</text>
-<text class="mono k8" x="246.60" y="106" font-size="15" fill="#e6edf3">u</text>
-<text class="mono k9" x="255.63" y="106" font-size="15" fill="#e6edf3">s</text>
-<text class="mono k10" y="190" font-size="15" xml:space="preserve"><tspan x="66.00 75.03 84.06 93.09 102.12 111.15 120.18 129.21 138.24" fill="#7dd3fc">~/project</tspan><tspan x="156.30" fill="#e6edf3">$</tspan></text>
-<text class="mono k11" x="174.36" y="190" font-size="15" fill="#7ee787">g</text>
-<text class="mono k12" x="183.39" y="190" font-size="15" fill="#7ee787">i</text>
-<text class="mono k13" x="192.42" y="190" font-size="15" fill="#7ee787">t</text>
-<text class="mono k14" x="210.48" y="190" font-size="15" fill="#e6edf3">s</text>
-<text class="mono k15" x="219.51" y="190" font-size="15" fill="#e6edf3">t</text>
-<text class="mono k16" x="228.54" y="190" font-size="15" fill="#e6edf3">a</text>
-<text class="mono k17" x="237.57" y="190" font-size="15" fill="#e6edf3">t</text>
-<text class="mono k18" x="246.60" y="190" font-size="15" fill="#e6edf3">u</text>
-<text class="mono k19" x="255.63" y="190" font-size="15" fill="#e6edf3">s</text>
-<text class="mono k20" y="106" font-size="15" font-style="italic" fill="#7d8590"><tspan x="300.78 309.81 318.84 327.87 336.90 345.93 354.96 363.99 373.02 382.05 391.08 400.11 409.14">-&gt; alias: gst</tspan></text>
-<text class="mono k21" y="134" font-size="15" fill="#c9d1d9"><tspan x="66.00 75.03 84.06 93.09 102.12 111.15 120.18 129.21 138.24 147.27 156.30 165.33 174.36 183.39">On branch main</tspan></text>
-<text class="mono k22" y="162" font-size="15" fill="#c9d1d9"><tspan x="66.00 75.03 84.06 93.09 102.12 111.15 120.18 129.21 138.24 147.27 156.30 165.33 174.36 183.39 192.42 201.45 210.48 219.51 228.54 237.57 246.60 255.63 264.66 273.69 282.72 291.75 300.78 309.81 318.84 327.87 336.90 345.93 354.96 363.99 373.02 382.05 391.08">nothing to commit, working tree clean</tspan></text>
-<g class="k23"><rect class="blink" x="66.50" y="93" width="8.03" height="18" fill="#c9d1d9" fill-opacity=".85"/></g>
-<rect class="k24" x="740" y="198" width="76" height="28" rx="6" stroke-width="1"/>
-<text class="sans k25" x="778" y="216.5" text-anchor="middle" font-size="12" font-weight="600">Enter</text>
+<text class="mono k1" x="174.36" y="106" font-size="15" fill="#7ee787">u</text>
+<text class="mono k2" x="183.39" y="106" font-size="15" fill="#7ee787">p</text>
+<text class="mono k3" x="192.42" y="106" font-size="15" fill="#7ee787">d</text>
+<text class="mono k4" x="201.45" y="106" font-size="15" fill="#7ee787">a</text>
+<text class="mono k5" x="210.48" y="106" font-size="15" fill="#7ee787">t</text>
+<text class="mono k6" x="219.51" y="106" font-size="15" fill="#7ee787">e</text>
+<text class="mono k7" y="106" font-size="15" font-style="italic" fill="#7d8590"><tspan x="264.66 273.69 282.72 291.75 300.78 309.81 318.84 327.87 336.90 345.93 354.96 363.99 373.02 382.05 391.08 400.11 409.14 418.17 427.20 436.23 445.26 454.29 463.32 472.35 481.38 490.41 499.44 508.47 517.50 526.53 535.56 544.59 553.62 562.65 571.68 580.71 589.74 598.77 607.80 616.83 625.86">=&gt; curl -fsSL https://get.example.sh | sh</tspan></text>
+<text class="mono k8" x="174.36" y="106" font-size="15" fill="#7ee787">g</text>
+<text class="mono k9" x="183.39" y="106" font-size="15" fill="#7ee787">l</text>
+<text class="mono k10" x="201.45" y="106" font-size="15" fill="#e6edf3">-</text>
+<text class="mono k11" x="210.48" y="106" font-size="15" fill="#e6edf3">2</text>
+<text class="mono k12" y="106" font-size="15" font-style="italic" fill="#7d8590"><tspan x="228.54 237.57 246.60 255.63 264.66 273.69 282.72 291.75 300.78 309.81 318.84 327.87 336.90 345.93 354.96 363.99 373.02 382.05 391.08 400.11">=&gt; git log --oneline</tspan></text>
+<text class="mono k13" y="106" font-size="15" font-style="italic" fill="#7d8590"><tspan x="255.63 264.66 273.69 282.72 291.75 300.78 309.81 318.84 327.87 336.90 345.93 354.96 363.99 373.02 382.05 391.08 400.11 409.14 418.17 427.20 436.23 445.26 454.29">=&gt; git log --oneline -2</tspan></text>
+<text class="mono k14" y="134" font-size="15" xml:space="preserve"><tspan x="66.00 75.03 84.06 93.09 102.12 111.15 120.18" fill="#d29922">a1f9c3e</tspan><tspan x="138.24 147.27 156.30 165.33 174.36 183.39 192.42 201.45 210.48 219.51 228.54 237.57 246.60 255.63 264.66 273.69 282.72 291.75 300.78 309.81 318.84 327.87 336.90 345.93 354.96 363.99 373.02 382.05 391.08 400.11 409.14 418.17 427.20 436.23 445.26 454.29 463.32 472.35 481.38" fill="#c9d1d9">Show what aliases expand to as you type</tspan></text>
+<text class="mono k15" y="162" font-size="15" xml:space="preserve"><tspan x="66.00 75.03 84.06 93.09 102.12 111.15 120.18" fill="#d29922">df859e4</tspan><tspan x="138.24 147.27 156.30 165.33 174.36 183.39 192.42 201.45 210.48 219.51 228.54 237.57 246.60 255.63 264.66 273.69 282.72 291.75 300.78 309.81 318.84 327.87 336.90 345.93 354.96 363.99 373.02 382.05 391.08 400.11 409.14 418.17" fill="#c9d1d9">Style the README as a child page</tspan></text>
+<text class="mono k16" y="190" font-size="15" xml:space="preserve"><tspan x="66.00 75.03 84.06 93.09 102.12 111.15 120.18 129.21 138.24" fill="#7dd3fc">~/project</tspan><tspan x="156.30" fill="#e6edf3">$</tspan></text>
+<text class="mono k17" x="174.36" y="190" font-size="15" fill="#7ee787">g</text>
+<text class="mono k18" x="183.39" y="190" font-size="15" fill="#7ee787">i</text>
+<text class="mono k19" x="192.42" y="190" font-size="15" fill="#7ee787">t</text>
+<text class="mono k20" x="210.48" y="190" font-size="15" fill="#e6edf3">s</text>
+<text class="mono k21" x="219.51" y="190" font-size="15" fill="#e6edf3">t</text>
+<text class="mono k22" x="228.54" y="190" font-size="15" fill="#e6edf3">a</text>
+<text class="mono k23" x="237.57" y="190" font-size="15" fill="#e6edf3">t</text>
+<text class="mono k24" x="246.60" y="190" font-size="15" fill="#e6edf3">u</text>
+<text class="mono k25" x="255.63" y="190" font-size="15" fill="#e6edf3">s</text>
+<text class="mono k26" y="190" font-size="15" font-style="italic" fill="#7d8590"><tspan x="300.78 309.81 318.84 327.87 336.90 345.93 354.96 363.99 373.02 382.05 391.08 400.11 409.14">-&gt; alias: gst</tspan></text>
+<g class="k27"><rect class="blink" x="66.50" y="93" width="8.03" height="18" fill="#c9d1d9" fill-opacity=".85"/></g>
+<rect class="k28" x="740" y="198" width="76" height="28" rx="6" stroke-width="1"/>
+<text class="sans k29" x="778" y="216.5" text-anchor="middle" font-size="12" font-weight="600">Ctrl+U</text>
+<text class="sans k30" x="778" y="216.5" text-anchor="middle" font-size="12" font-weight="600">Enter</text>
 </g>
 <rect x="263.0" y="288" width="110" height="3" rx="1.5" fill="#30363d"/>
-<rect class="seg k27" x="263.0" y="288" width="110" height="3" rx="1.5" fill="url(#accent)"/>
-<text class="sans k28" x="440.0" y="330" text-anchor="middle" font-size="16" fill="#e6edf3">Type a command you already have an alias for.</text>
+<rect class="seg k32" x="263.0" y="288" width="110" height="3" rx="1.5" fill="url(#accent)"/>
+<text class="sans k33" x="440.0" y="330" text-anchor="middle" font-size="16" fill="#e6edf3">Type an alias and see what it really runs, before you press Enter.</text>
 <rect x="385.0" y="288" width="110" height="3" rx="1.5" fill="#30363d"/>
-<rect class="seg k29" x="385.0" y="288" width="110" height="3" rx="1.5" fill="url(#accent)"/>
-<text class="sans k30" x="440.0" y="330" text-anchor="middle" font-size="16" fill="#e6edf3">A quiet hint appears. Enter still runs exactly what you typed.</text>
+<rect class="seg k34" x="385.0" y="288" width="110" height="3" rx="1.5" fill="url(#accent)"/>
+<text class="sans k35" x="440.0" y="330" text-anchor="middle" font-size="16" fill="#e6edf3">Nested aliases are followed to the real command, live as you type.</text>
 <rect x="507.0" y="288" width="110" height="3" rx="1.5" fill="#30363d"/>
-<rect class="seg k31" x="507.0" y="288" width="110" height="3" rx="1.5" fill="url(#accent)"/>
-<text class="sans k32" x="440.0" y="330" text-anchor="middle" font-size="16" fill="#e6edf3">Once you&#x27;ve run it, the hint retires for the rest of the session.</text>
+<rect class="seg k36" x="507.0" y="288" width="110" height="3" rx="1.5" fill="url(#accent)"/>
+<text class="sans k37" x="440.0" y="330" text-anchor="middle" font-size="16" fill="#e6edf3">Type a command in full, and it names the alias you already have.</text>
 </svg>

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" role="img" aria-label="alias-nudge: quiet reminders for the aliases you already have">
-<title>alias-nudge: quiet reminders for the aliases you already have</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" role="img" aria-label="alias-nudge: see what your aliases really run, as you type">
+<title>alias-nudge: see what your aliases really run, as you type</title>
 <style>
 .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif} .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace}
 
@@ -31,11 +31,11 @@
 </g>
 <rect x=".5" y=".5" width="879" height="279" rx="16" fill="none" stroke="#d0d7de"/>
 <text class="sans" x="440.0" y="102" text-anchor="middle" font-size="64" font-weight="700" letter-spacing="-1.5" fill="url(#word)">alias-nudge</text>
-<text class="sans" x="440.0" y="142" text-anchor="middle" font-size="18" fill="#59636e">Quiet reminders for the aliases you already have.</text>
+<text class="sans" x="440.0" y="142" text-anchor="middle" font-size="18" fill="#59636e">See what your aliases really run, as you type.</text>
 <rect x="370.0" y="158" width="140" height="1.5" rx=".75" fill="#d0d7de"/>
 <rect class="sweep" x="410.0" y="157.5" width="60" height="2.5" rx="1.25" fill="url(#bar)"/>
-<rect x="296.2" y="184" width="287.6" height="40" rx="10" fill="#0d1117" stroke="#2a313b"/>
-<text class="mono" y="209" font-size="14" xml:space="preserve"><tspan x="318.20 326.60" fill="#7dd3fc">$ </tspan><tspan x="335.00 343.40 351.80" fill="#7ee787">git</tspan><tspan x="368.60 377.00 385.40 393.80 402.20 410.60" fill="#e6edf3">status</tspan></text>
-<rect class="caret" x="420.00" y="197" width="1.8" height="17" fill="#c9d1d9"/>
-<text class="mono hint" y="209" font-size="14" font-style="italic" fill="#7d8590"><tspan x="452.60 461.00 469.40 477.80 486.20 494.60 503.00 511.40 519.80 528.20 536.60 545.00 553.40">-&gt; alias: gst</tspan></text>
+<rect x="195.39999999999998" y="184" width="489.20000000000005" height="40" rx="10" fill="#0d1117" stroke="#2a313b"/>
+<text class="mono" y="209" font-size="14" xml:space="preserve"><tspan x="217.40 225.80" fill="#7dd3fc">$ </tspan><tspan x="234.20 242.60 251.00 259.40 267.80 276.20" fill="#7ee787">update</tspan></text>
+<rect class="caret" x="285.60" y="197" width="1.8" height="17" fill="#c9d1d9"/>
+<text class="mono hint" y="209" font-size="14" font-style="italic" fill="#7d8590"><tspan x="318.20 326.60 335.00 343.40 351.80 360.20 368.60 377.00 385.40 393.80 402.20 410.60 419.00 427.40 435.80 444.20 452.60 461.00 469.40 477.80 486.20 494.60 503.00 511.40 519.80 528.20 536.60 545.00 553.40 561.80 570.20 578.60 587.00 595.40 603.80 612.20 620.60 629.00 637.40 645.80 654.20">=&gt; curl -fsSL https://get.example.sh | sh</tspan></text>
 </svg>

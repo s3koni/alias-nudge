@@ -40,7 +40,7 @@ THEMES = {
 # The terminal is dark in both themes, like most people's terminals.
 TERM = dict(bg="#0b0f14", bar="#12171e", border="#2a313b", text="#e6edf3",
             out="#c9d1d9", prompt="#7dd3fc", cmd="#7ee787", hint="#7d8590",
-            caret="#c9d1d9", key="#161b22", keytext="#9da7b3")
+            caret="#c9d1d9", key="#161b22", keytext="#9da7b3", hash="#d29922")
 
 CW = 9.03       # monospace cell width at 15px; every glyph is placed on this grid
 FS = 15         # terminal font size
@@ -108,7 +108,7 @@ def hero(t):
 .hint{{animation:hint 7s ease-in-out infinite}}
 .sweep{{animation:sweep 4.5s ease-in-out infinite}}
 """
-    o = svg_open(w, h, "alias-nudge: quiet reminders for the aliases you already have", style)
+    o = svg_open(w, h, "alias-nudge: see what your aliases really run, as you type", style)
     o += [
         "<defs>",
         f'<linearGradient id="word" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="{t["a1"]}"/>'
@@ -133,7 +133,7 @@ def hero(t):
         f'<text class="sans" x="{cx}" y="102" text-anchor="middle" font-size="64" font-weight="700" '
         f'letter-spacing="-1.5" fill="url(#word)">alias-nudge</text>',
         f'<text class="sans" x="{cx}" y="142" text-anchor="middle" font-size="18" fill="{t["text2"]}">'
-        "Quiet reminders for the aliases you already have.</text>",
+        "See what your aliases really run, as you type.</text>",
     ]
     # thin accent bar with a light sweeping across it
     o += [
@@ -141,7 +141,7 @@ def hero(t):
         f'<rect class="sweep" x="{cx - 30}" y="157.5" width="60" height="2.5" rx="1.25" fill="url(#bar)"/>',
     ]
     # product glimpse: a terminal pill with the hint fading in and out
-    typed, gap, hint_text = "git status", 4, "-> alias: gst"
+    typed, gap, hint_text = "update", 4, "=> curl -fsSL https://get.example.sh | sh"
     pre = "$ "
     cells = len(pre) + len(typed) + gap + len(hint_text)
     cw, fs = 8.4, 14
@@ -152,8 +152,7 @@ def hero(t):
         f'<rect x="{px}" y="184" width="{pw}" height="40" rx="10" fill="{t["pill"]}" stroke="{TERM["border"]}"/>',
         f'<text class="mono" y="209" font-size="{fs}" xml:space="preserve">'
         f'<tspan x="{mono_x(x0, pre, cw)}" fill="{TERM["prompt"]}">{esc(pre)}</tspan>'
-        f'<tspan x="{mono_x(x0 + len(pre) * cw, "git", cw)}" fill="{TERM["cmd"]}">git</tspan>'
-        f'<tspan x="{mono_x(x0 + (len(pre) + 4) * cw, "status", cw)}" fill="{TERM["text"]}">status</tspan></text>',
+        f'<tspan x="{mono_x(x0 + len(pre) * cw, typed, cw)}" fill="{TERM["cmd"]}">{esc(typed)}</tspan></text>',
     ]
     caret_x = x0 + (len(pre) + len(typed)) * cw
     o.append(f'<rect class="caret" x="{caret_x + 1:.2f}" y="197" width="1.8" height="17" fill="{TERM["caret"]}"/>')
@@ -170,7 +169,8 @@ def hero(t):
 
 def demo(t):
     w, h = 880, 368
-    T = 11.0
+    T = 17.0
+    HOLD, GONE = 16.3, 16.7          # everything fades out between these
     tl = Timeline(T)
 
     win_x, win_y, win_w, win_h = 40, 32, 800, 216
@@ -179,84 +179,125 @@ def demo(t):
     line_y = [win_y + bar_h + 38 + i * 28 for i in range(4)]
     prompt = "~/project $ "
     P = len(prompt)
-    typed = "git status"
-    gap, hint_text = 4, "-> alias: gst"
+    gap = 4
+    step = 0.11
 
-    type1 = [0.8 + i * 0.11 for i in range(len(typed))]
-    t_hint, t_enter, t_out = 2.2, 4.6, 4.75
-    t_prompt2 = 5.25
-    type2 = [6.0 + i * 0.11 for i in range(len(typed))]
+    def times(start, text):
+        return [start + i * step for i in range(len(text))]
+
+    # Scene 1: an alias that hides a piped install script.  Cleared with C-u.
+    s1_text, s1_at, s1_hint_at, s1_clear = "update", 0.6, 1.9, 4.6
+    s1_hint = "=> curl -fsSL https://get.example.sh | sh"
+    # Scene 2: a nested alias, followed live as arguments are typed, then run.
+    s2_a, s2_a_at, s2_b, s2_b_at = "gl", 5.3, " -2", 7.3
+    s2_hint_a, s2_hint_b = "=> git log --oneline", "=> git log --oneline -2"
+    s2_hint_a_at, s2_hint_b_at, t_enter = 5.9, 7.9, 9.6
+    t_out = t_enter + 0.15
+    out_lines = [("a1f9c3e", "Show what aliases expand to as you type"),
+                 ("df859e4", "Style the README as a child page")]
+    # Scene 3: the alias suggestion for a command typed in full.
+    t_prompt2, s3_text, s3_at, s3_hint_at = 10.25, "git status", 10.9, 12.5
+    s3_hint = "-> alias: gst"
 
     body = []
 
+    def shown(appear, vanish=None, fade=False):
+        """Class for an element visible from `appear` until `vanish`."""
+        if fade:
+            stops = [(0, "opacity:0;transform:translateX(-6px)"),
+                     (appear, "opacity:0;transform:translateX(-6px)"),
+                     (appear + 0.35, "opacity:1;transform:translateX(0)")]
+            if vanish:
+                stops += [(vanish - 0.02, "opacity:1;transform:translateX(0)"),
+                          (vanish, "opacity:0;transform:translateX(0)")]
+            return tl.add(stops)
+        stops = [(0, "opacity:0"), (appear, "opacity:1")]
+        if vanish:
+            stops.append((vanish, "opacity:0"))
+        return tl.add(stops, "step-end")
+
     def prompt_at(y, appear):
-        cls = tl.add([(0, "opacity:0"), (appear, "opacity:1")], "step-end") if appear else ""
+        cls = shown(appear) if appear else ""
         body.append(
             f'<text class="mono {cls}" y="{y}" font-size="{FS}" xml:space="preserve">'
             f'<tspan x="{mono_x(x0, "~/project")}" fill="{TERM["prompt"]}">~/project</tspan>'
             f'<tspan x="{mono_x(x0 + 10 * CW, "$")}" fill="{TERM["text"]}">$</tspan></text>')
 
-    def typed_at(y, times):
-        for i, (ch, at) in enumerate(zip(typed, times)):
+    def typed_at(y, col, text, start, vanish=None, first_word=True):
+        for i, (ch, at) in enumerate(zip(text, times(start, text))):
             if ch == " ":
+                first_word = False
                 continue
-            cls = tl.add([(0, "opacity:0"), (at, "opacity:1")], "step-end")
-            fill = TERM["cmd"] if i < 3 else TERM["text"]
-            body.append(f'<text class="mono {cls}" x="{x0 + (P + i) * CW:.2f}" y="{y}" '
+            fill = TERM["cmd"] if first_word else TERM["text"]
+            body.append(f'<text class="mono {shown(at, vanish)}" x="{x0 + (col + i) * CW:.2f}" y="{y}" '
                         f'font-size="{FS}" fill="{fill}">{esc(ch)}</text>')
 
+    def hint_at(y, col, text, appear, vanish=None):
+        hx = x0 + (col + gap) * CW
+        body.append(f'<text class="mono {shown(appear, vanish, fade=True)}" y="{y}" font-size="{FS}" '
+                    f'font-style="italic" fill="{TERM["hint"]}"><tspan x="{mono_x(hx, text)}">{esc(text)}</tspan></text>')
+
     prompt_at(line_y[0], None)
-    typed_at(line_y[0], type1)
+    typed_at(line_y[0], P, s1_text, s1_at, vanish=s1_clear)
+    hint_at(line_y[0], P + len(s1_text), s1_hint, s1_hint_at, s1_clear)
+
+    typed_at(line_y[0], P, s2_a, s2_a_at)
+    typed_at(line_y[0], P + len(s2_a), s2_b, s2_b_at, first_word=False)
+    hint_at(line_y[0], P + len(s2_a), s2_hint_a, s2_hint_a_at, s2_b_at)
+    hint_at(line_y[0], P + len(s2_a + s2_b), s2_hint_b, s2_hint_b_at, t_enter)
+
+    for i, (sha, msg) in enumerate(out_lines):
+        cls = shown(t_out + i * 0.1)
+        body.append(f'<text class="mono {cls}" y="{line_y[1 + i]}" font-size="{FS}" xml:space="preserve">'
+                    f'<tspan x="{mono_x(x0, sha)}" fill="{TERM["hash"]}">{esc(sha)}</tspan>'
+                    f'<tspan x="{mono_x(x0 + (len(sha) + 1) * CW, msg)}" fill="{TERM["out"]}">{esc(msg)}</tspan></text>')
+
     prompt_at(line_y[3], t_prompt2)
-    typed_at(line_y[3], type2)
-
-    # the hint: fades in after a pause, vanishes on Enter
-    hcls = tl.add([
-        (0, "opacity:0;transform:translateX(-6px)"),
-        (t_hint, "opacity:0;transform:translateX(-6px)"),
-        (t_hint + 0.35, "opacity:1;transform:translateX(0)"),
-        (t_enter - 0.02, "opacity:1;transform:translateX(0)"),
-        (t_enter, "opacity:0;transform:translateX(0)"),
-    ])
-    hx = x0 + (P + len(typed) + gap) * CW
-    body.append(f'<text class="mono {hcls}" y="{line_y[0]}" font-size="{FS}" font-style="italic" '
-                f'fill="{TERM["hint"]}"><tspan x="{mono_x(hx, hint_text)}">{esc(hint_text)}</tspan></text>')
-
-    # command output
-    for i, line in enumerate(["On branch main", "nothing to commit, working tree clean"]):
-        cls = tl.add([(0, "opacity:0"), (t_out + i * 0.1, "opacity:1")], "step-end")
-        body.append(f'<text class="mono {cls}" y="{line_y[1 + i]}" font-size="{FS}" fill="{TERM["out"]}">'
-                    f'<tspan x="{mono_x(x0, line)}">{esc(line)}</tspan></text>')
+    typed_at(line_y[3], P, s3_text, s3_at)
+    hint_at(line_y[3], P + len(s3_text), s3_hint, s3_hint_at)
 
     # caret: jumps along as characters appear
     pos = [(0, P, 0)]
-    pos += [(at, P + i + 1, 0) for i, at in enumerate(type1)]
+    pos += [(at, P + i + 1, 0) for i, at in enumerate(times(s1_at, s1_text))]
+    pos += [(s1_clear, P, 0)]
+    pos += [(at, P + i + 1, 0) for i, at in enumerate(times(s2_a_at, s2_a + s2_b))
+            if at < s2_a_at + len(s2_a) * step]
+    pos += [(at, P + len(s2_a) + i + 1, 0) for i, at in enumerate(times(s2_b_at, s2_b))]
     pos += [(t_enter, 0, 1), (t_prompt2, P, 3)]
-    pos += [(at, P + i + 1, 3) for i, at in enumerate(type2)]
+    pos += [(at, P + i + 1, 3) for i, at in enumerate(times(s3_at, s3_text))]
     ccls = tl.add([(at, f"transform:translate({col * CW:.2f}px,{(line_y[row] - line_y[0])}px)")
                    for at, col, row in pos], "step-end")
     body.append(f'<g class="{ccls}"><rect class="blink" x="{x0 + 0.5:.2f}" y="{line_y[0] - 13}" '
                 f'width="{CW - 1:.2f}" height="18" fill="{TERM["caret"]}" fill-opacity=".85"/></g>')
 
-    # Enter key, pressed at t_enter
+    # key badge: lights up for the keys pressed (C-u clears scene 1, Enter runs scene 2)
     kx, ky = win_x + win_w - 24 - 76, win_y + win_h - 22 - 28
-    kr = tl.add([(0, f"fill:{TERM['key']};stroke:{TERM['border']}"),
-                 (t_enter - 0.3, f"fill:{t['a2']};stroke:{t['a2']}"),
-                 (t_enter + 0.05, f"fill:{TERM['key']};stroke:{TERM['border']}")], "step-end")
-    kt = tl.add([(0, f"fill:{TERM['keytext']}"), (t_enter - 0.3, "fill:#ffffff"),
-                 (t_enter + 0.05, f"fill:{TERM['keytext']}")], "step-end")
+    off_r, on_r = f"fill:{TERM['key']};stroke:{TERM['border']}", f"fill:{t['a2']};stroke:{t['a2']}"
+    kr = tl.add([(0, off_r), (s1_clear - 0.3, on_r), (s1_clear + 0.05, off_r),
+                 (t_enter - 0.3, on_r), (t_enter + 0.05, off_r)], "step-end")
     body.append(f'<rect class="{kr}" x="{kx}" y="{ky}" width="76" height="28" rx="6" stroke-width="1"/>')
-    body.append(f'<text class="sans {kt}" x="{kx + 38}" y="{ky + 18.5}" text-anchor="middle" '
-                f'font-size="12" font-weight="600">Enter</text>')
+    for label, at in (("Ctrl+U", s1_clear), ("Enter", t_enter)):
+        start = 0 if label == "Ctrl+U" else s1_clear + 0.05
+        end = s1_clear + 0.05 if label == "Ctrl+U" else None
+        stops = [(0, "opacity:0;fill:" + TERM["keytext"])] if start else []
+        stops += [(start, f"opacity:1;fill:{TERM['keytext']}"), (at - 0.3, "opacity:1;fill:#ffffff"),
+                  (at + 0.05, f"opacity:1;fill:{TERM['keytext']}")]
+        if end:
+            stops.append((end + 0.001, "opacity:0"))
+        else:
+            stops.append((t_enter + 0.05, f"opacity:1;fill:{TERM['keytext']}"))
+        kt = tl.add(sorted(stops, key=lambda x: x[0]), "step-end")
+        body.append(f'<text class="sans {kt}" x="{kx + 38}" y="{ky + 18.5}" text-anchor="middle" '
+                    f'font-size="12" font-weight="600">{label}</text>')
 
     # whole terminal content fades out and back in at the loop point
-    fade = tl.add([(0, "opacity:0"), (0.25, "opacity:1"), (10.4, "opacity:1"), (10.8, "opacity:0")])
+    fade = tl.add([(0, "opacity:0"), (0.25, "opacity:1"), (HOLD, "opacity:1"), (GONE, "opacity:0")])
 
     # captions + progress segments under the terminal
     scenes = [
-        (0.0, 2.2, "Type a command you already have an alias for."),
-        (2.2, 4.7, "A quiet hint appears. Enter still runs exactly what you typed."),
-        (4.7, 10.4, "Once you've run it, the hint retires for the rest of the session."),
+        (0.0, 4.8, "Type an alias and see what it really runs, before you press Enter."),
+        (4.8, 10.1, "Nested aliases are followed to the real command, live as you type."),
+        (10.1, HOLD, "Type a command in full, and it names the alias you already have."),
     ]
     seg_w, seg_gap = 110, 12
     seg_x0 = w / 2 - (3 * seg_w + 2 * seg_gap) / 2
@@ -265,17 +306,15 @@ def demo(t):
     for i, (a, b, text) in enumerate(scenes):
         sx = seg_x0 + i * (seg_w + seg_gap)
         fill = tl.add([(0, "transform:scaleX(0);opacity:1"), (a, "transform:scaleX(0);opacity:1"),
-                       (b, "transform:scaleX(1);opacity:1"), (10.4, "transform:scaleX(1);opacity:1"),
-                       (10.8, "transform:scaleX(1);opacity:0"), (T, "transform:scaleX(0);opacity:0")])
+                       (b, "transform:scaleX(1);opacity:1"), (HOLD, "transform:scaleX(1);opacity:1"),
+                       (GONE, "transform:scaleX(1);opacity:0"), (T, "transform:scaleX(0);opacity:0")])
         cap.append(f'<rect x="{sx}" y="{seg_y}" width="{seg_w}" height="3" rx="1.5" fill="{t["border"]}"/>')
         cap.append(f'<rect class="seg {fill}" x="{sx}" y="{seg_y}" width="{seg_w}" height="3" rx="1.5" fill="url(#accent)"/>')
-        fa, fb = max(a, 0.0), b
-        stops = [(0, "opacity:0")]
-        if fa == 0:
+        if a == 0:
             stops = [(0, "opacity:0"), (0.3, "opacity:1")]
         else:
-            stops += [(fa, "opacity:0"), (fa + 0.3, "opacity:1")]
-        stops += [(fb - 0.15, "opacity:1"), (fb + 0.15, "opacity:0")]
+            stops = [(0, "opacity:0"), (a, "opacity:0"), (a + 0.3, "opacity:1")]
+        stops += [(b - 0.15, "opacity:1"), (b + 0.15, "opacity:0")]
         ccl = tl.add(stops)
         cap.append(f'<text class="sans {ccl}" x="{w / 2}" y="{seg_y + 42}" text-anchor="middle" '
                    f'font-size="16" fill="{t["text"]}">{esc(text)}</text>')
@@ -285,8 +324,9 @@ def demo(t):
 .blink{animation:blinkk 1.06s infinite}
 .seg{transform-box:fill-box;transform-origin:left center}
 """
-    o = svg_open(w, h, "Animated demo: typing git status shows the hint '-> alias: gst'; "
-                 "after running the command, the hint no longer appears", style)
+    o = svg_open(w, h, "Animated demo: typing the alias update shows '=> curl -fsSL https://get.example.sh | sh'; "
+                 "typing gl -2 shows '=> git log --oneline -2', following the nested alias g; "
+                 "typing git status shows '-> alias: gst'", style)
     o += [
         "<defs>",
         f'<linearGradient id="accent" x1="0" x2="1"><stop offset="0" stop-color="{t["a1"]}"/>'
@@ -317,25 +357,26 @@ ICONS = {
     "check": '<circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.4l2.9 2.9 5.6-6"/>',
     "sliders": '<path d="M3 7h11M18 7h3M3 17h5M12 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>',
     "bolt": '<path d="M13 2.5L4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/>',
+    "layers": '<path d="M12 3l9.5 5L12 13 2.5 8z"/><path d="M2.5 12.5L12 17.5l9.5-5"/><path d="M2.5 16.8L12 21.8l9.5-5"/>',
 }
 
 FEATURES = [
+    ("layers", "Shows what really runs",
+     ["Aliases are expanded as you type, nested", "ones followed to the real command."]),
     ("eye", "Purely visual",
-     ["The hint is drawn, never typed. Enter runs", "exactly the command you wrote."]),
+     ["The hint is drawn, never typed or run. Enter", "runs exactly the line you wrote."]),
     ("check", "Retires itself",
-     ["Run the command and the hint stays quiet", "for the rest of the session. Limit is yours."]),
+     ["Run an alias and its hint rests for the session.", "Redefine it, and you see the new one."]),
     ("sliders", "Stays out of your way",
-     ["Set how far right it sits, its text and colour.", "It hides the moment you keep typing."]),
-    ("bolt", "No cost per keystroke",
-     ["Aliases are indexed once. Each check is a", "hash lookup, with no subshells or tools."]),
+     ["Final command or every step, position, text", "and colour. No subshells while you type."]),
 ]
 
 
 def features(t):
     cw_, ch_, gap = 428, 168, 24
     w, h = 2 * cw_ + gap, 2 * ch_ + gap
-    o = svg_open(w, h, "Features: purely visual, retires itself, stays out of your way, "
-                 "no cost per keystroke", "")
+    o = svg_open(w, h, "Features: shows what really runs, purely visual, retires itself, "
+                 "stays out of your way", "")
     o += [
         "<defs>",
         f'<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["a1"]}"/>'
