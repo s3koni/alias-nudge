@@ -94,7 +94,7 @@ class Timeline:
 
 
 def hero(t):
-    w, h = 880, 300
+    w, h = 880, 280
     cx = w / 2
     style = f"""
 @keyframes drift1{{0%{{transform:translate(0,0)}}100%{{transform:translate(70px,26px)}}}}
@@ -130,17 +130,15 @@ def hero(t):
         '<ellipse class="g2" cx="690" cy="250" rx="320" ry="200" fill="url(#glowB)"/>',
         "</g>",
         f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="16" fill="none" stroke="{t["border"]}"/>',
-        f'<text class="sans" x="{cx}" y="78" text-anchor="middle" font-size="12" font-weight="600" '
-        f'letter-spacing="3.2" fill="{t["a1"]}">INLINE ALIAS HINTS FOR YOUR SHELL</text>',
-        f'<text class="sans" x="{cx}" y="150" text-anchor="middle" font-size="64" font-weight="700" '
+        f'<text class="sans" x="{cx}" y="102" text-anchor="middle" font-size="64" font-weight="700" '
         f'letter-spacing="-1.5" fill="url(#word)">alias-nudge</text>',
-        f'<text class="sans" x="{cx}" y="190" text-anchor="middle" font-size="18" fill="{t["text2"]}">'
+        f'<text class="sans" x="{cx}" y="142" text-anchor="middle" font-size="18" fill="{t["text2"]}">'
         "Quiet reminders for the aliases you already have.</text>",
     ]
     # thin accent bar with a light sweeping across it
     o += [
-        f'<rect x="{cx - 70}" y="206" width="140" height="1.5" rx=".75" fill="{t["border"]}"/>',
-        f'<rect class="sweep" x="{cx - 30}" y="205.5" width="60" height="2.5" rx="1.25" fill="url(#bar)"/>',
+        f'<rect x="{cx - 70}" y="158" width="140" height="1.5" rx=".75" fill="{t["border"]}"/>',
+        f'<rect class="sweep" x="{cx - 30}" y="157.5" width="60" height="2.5" rx="1.25" fill="url(#bar)"/>',
     ]
     # product glimpse: a terminal pill with the hint fading in and out
     typed, gap, hint_text = "git status", 4, "-> alias: gst"
@@ -151,16 +149,16 @@ def hero(t):
     px = cx - pw / 2
     x0 = px + 22
     o += [
-        f'<rect x="{px}" y="232" width="{pw}" height="40" rx="10" fill="{t["pill"]}" stroke="{TERM["border"]}"/>',
-        f'<text class="mono" y="257" font-size="{fs}" xml:space="preserve">'
+        f'<rect x="{px}" y="184" width="{pw}" height="40" rx="10" fill="{t["pill"]}" stroke="{TERM["border"]}"/>',
+        f'<text class="mono" y="209" font-size="{fs}" xml:space="preserve">'
         f'<tspan x="{mono_x(x0, pre, cw)}" fill="{TERM["prompt"]}">{esc(pre)}</tspan>'
         f'<tspan x="{mono_x(x0 + len(pre) * cw, "git", cw)}" fill="{TERM["cmd"]}">git</tspan>'
         f'<tspan x="{mono_x(x0 + (len(pre) + 4) * cw, "status", cw)}" fill="{TERM["text"]}">status</tspan></text>',
     ]
     caret_x = x0 + (len(pre) + len(typed)) * cw
-    o.append(f'<rect class="caret" x="{caret_x + 1:.2f}" y="245" width="1.8" height="17" fill="{TERM["caret"]}"/>')
+    o.append(f'<rect class="caret" x="{caret_x + 1:.2f}" y="197" width="1.8" height="17" fill="{TERM["caret"]}"/>')
     hx = x0 + (len(pre) + len(typed) + gap) * cw
-    o.append(f'<text class="mono hint" y="257" font-size="{fs}" font-style="italic" fill="{TERM["hint"]}">'
+    o.append(f'<text class="mono hint" y="209" font-size="{fs}" font-style="italic" fill="{TERM["hint"]}">'
              f'<tspan x="{mono_x(hx, hint_text, cw)}">{esc(hint_text)}</tspan></text>')
     o.append("</svg>")
     return "\n".join(o)
@@ -417,6 +415,83 @@ def shell_card(t, branch, name, sub, available):
 
 
 # ----------------------------------------------------------------------------
+# Header banner for each shell branch's README (a child page of main)
+
+PAGES = [
+    ("bash", "Bash", "with ble.sh", True),
+    ("zsh", "Zsh", "Coming soon", False),
+    ("fish", "Fish", "Coming soon", False),
+]
+
+
+def page_header(t, branch, name, sub, available):
+    w, h = 880, 230
+    cx = w / 2
+    style = f"""
+@keyframes drift1{{0%{{transform:translate(0,0)}}100%{{transform:translate(60px,18px)}}}}
+@keyframes drift2{{0%{{transform:translate(0,0)}}100%{{transform:translate(-70px,-16px)}}}}
+@keyframes ping{{0%{{transform:scale(1);opacity:.55}}100%{{transform:scale(2.6);opacity:0}}}}
+@keyframes wait{{0%,100%{{opacity:.25}}40%{{opacity:1}}}}
+.g1{{animation:drift1 14s ease-in-out infinite alternate}}
+.g2{{animation:drift2 18s ease-in-out infinite alternate}}
+.ping{{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}}
+.w1{{animation:wait 1.4s ease-in-out infinite}}
+.w2{{animation:wait 1.4s ease-in-out .2s infinite}}
+.w3{{animation:wait 1.4s ease-in-out .4s infinite}}
+"""
+    status = "available" if available else "coming soon"
+    o = svg_open(w, h, f"alias-nudge for {name}: {status}", style)
+    o += [
+        "<defs>",
+        f'<linearGradient id="word" x1="0" x2="1"><stop offset="0" stop-color="{t["a1"]}"/>'
+        f'<stop offset="1" stop-color="{t["a2"]}"/></linearGradient>',
+        f'<radialGradient id="glowA"><stop offset="0" stop-color="{t["a1"]}" stop-opacity="{t["glow_op"]}"/>'
+        f'<stop offset="1" stop-color="{t["a1"]}" stop-opacity="0"/></radialGradient>',
+        f'<radialGradient id="glowB"><stop offset="0" stop-color="{t["a2"]}" stop-opacity="{t["glow_op"]}"/>'
+        f'<stop offset="1" stop-color="{t["a2"]}" stop-opacity="0"/></radialGradient>',
+        '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">'
+        f'<circle cx="2" cy="2" r="1" fill="{t["dot"]}" fill-opacity="{t["dot_op"]}"/></pattern>',
+        f'<clipPath id="card"><rect width="{w}" height="{h}" rx="16"/></clipPath>',
+        "</defs>",
+        '<g clip-path="url(#card)">',
+        f'<rect width="{w}" height="{h}" fill="{t["bg"]}"/>',
+        f'<rect width="{w}" height="{h}" fill="url(#dots)"/>',
+        '<ellipse class="g1" cx="200" cy="40" rx="280" ry="160" fill="url(#glowA)"/>',
+        '<ellipse class="g2" cx="700" cy="210" rx="300" ry="170" fill="url(#glowB)"/>',
+        "</g>",
+        f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="16" fill="none" stroke="{t["border"]}"/>',
+        f'<text class="sans" x="{cx}" y="62" text-anchor="middle" font-size="20" font-weight="700" '
+        f'letter-spacing="-.4" fill="url(#word)">alias-nudge</text>',
+        f'<text class="sans" x="{cx}" y="122" text-anchor="middle" font-size="52" font-weight="700" '
+        f'letter-spacing="-1" fill="{t["text"]}">{esc(name)}</text>',
+    ]
+    if available:
+        o.append(f'<text class="sans" x="{cx}" y="154" text-anchor="middle" font-size="17" '
+                 f'fill="{t["text2"]}">{esc(sub)}</text>')
+        pw = 104
+        px = cx - pw / 2
+        o += [
+            f'<rect x="{px}" y="172" width="{pw}" height="26" rx="13" fill="{t["okbg"]}" fill-opacity="{t["okbg_op"]}"/>',
+            f'<circle class="ping" cx="{px + 16}" cy="185" r="3.5" fill="{t["ok"]}"/>',
+            f'<circle cx="{px + 16}" cy="185" r="3.5" fill="{t["ok"]}"/>',
+            f'<text class="sans" x="{px + 27}" y="189.5" font-size="13" font-weight="600" fill="{t["ok"]}">Available</text>',
+        ]
+    else:
+        o.append(f'<text class="sans" x="{cx}" y="154" text-anchor="middle" font-size="17" '
+                 f'fill="{t["text2"]}">The {esc(name)} version is on its way.</text>')
+        pw = 146
+        px = cx - pw / 2
+        o += [
+            f'<rect x="{px + .5}" y="172.5" width="{pw - 1}" height="25" rx="12.5" fill="none" stroke="{t["border"]}"/>',
+            f'<text class="sans" x="{px + 16}" y="189.5" font-size="13" font-weight="600" fill="{t["text2"]}">Coming soon</text>',
+        ]
+        for i in range(3):
+            o.append(f'<circle class="w{i + 1}" cx="{px + 113 + i * 8}" cy="185" r="2.2" fill="{t["a1"]}"/>')
+    o.append("</svg>")
+    return "\n".join(o)
+
+
+# ----------------------------------------------------------------------------
 
 
 def build():
@@ -427,6 +502,8 @@ def build():
         out[f"features-{tn}.svg"] = features(t)
         for branch, name, sub, avail in SHELLS:
             out[f"shell-{branch}-{tn}.svg"] = shell_card(t, branch, name, sub, avail)
+        for branch, name, sub, avail in PAGES:
+            out[f"page-{branch}-{tn}.svg"] = page_header(t, branch, name, sub, avail)
     return out
 
 

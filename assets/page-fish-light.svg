@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="230" viewBox="0 0 880 230" role="img" aria-label="alias-nudge for Fish: coming soon">
+<title>alias-nudge for Fish: coming soon</title>
+<style>
+.sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif} .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace}
+
+@keyframes drift1{0%{transform:translate(0,0)}100%{transform:translate(60px,18px)}}
+@keyframes drift2{0%{transform:translate(0,0)}100%{transform:translate(-70px,-16px)}}
+@keyframes ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+@keyframes wait{0%,100%{opacity:.25}40%{opacity:1}}
+.g1{animation:drift1 14s ease-in-out infinite alternate}
+.g2{animation:drift2 18s ease-in-out infinite alternate}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
+.w1{animation:wait 1.4s ease-in-out infinite}
+.w2{animation:wait 1.4s ease-in-out .2s infinite}
+.w3{animation:wait 1.4s ease-in-out .4s infinite}
+
+</style>
+<defs>
+<linearGradient id="word" x1="0" x2="1"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+<radialGradient id="glowA"><stop offset="0" stop-color="#0284c7" stop-opacity="0.14"/><stop offset="1" stop-color="#0284c7" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowB"><stop offset="0" stop-color="#7c3aed" stop-opacity="0.14"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#000000" fill-opacity="0.06"/></pattern>
+<clipPath id="card"><rect width="880" height="230" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+<rect width="880" height="230" fill="#ffffff"/>
+<rect width="880" height="230" fill="url(#dots)"/>
+<ellipse class="g1" cx="200" cy="40" rx="280" ry="160" fill="url(#glowA)"/>
+<ellipse class="g2" cx="700" cy="210" rx="300" ry="170" fill="url(#glowB)"/>
+</g>
+<rect x=".5" y=".5" width="879" height="229" rx="16" fill="none" stroke="#d0d7de"/>
+<text class="sans" x="440.0" y="62" text-anchor="middle" font-size="20" font-weight="700" letter-spacing="-.4" fill="url(#word)">alias-nudge</text>
+<text class="sans" x="440.0" y="122" text-anchor="middle" font-size="52" font-weight="700" letter-spacing="-1" fill="#1f2328">Fish</text>
+<text class="sans" x="440.0" y="154" text-anchor="middle" font-size="17" fill="#59636e">The Fish version is on its way.</text>
+<rect x="367.5" y="172.5" width="145" height="25" rx="12.5" fill="none" stroke="#d0d7de"/>
+<text class="sans" x="383.0" y="189.5" font-size="13" font-weight="600" fill="#59636e">Coming soon</text>
+<circle class="w1" cx="480.0" cy="185" r="2.2" fill="#0284c7"/>
+<circle class="w2" cx="488.0" cy="185" r="2.2" fill="#0284c7"/>
+<circle class="w3" cx="496.0" cy="185" r="2.2" fill="#0284c7"/>
+</svg>
