@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="315" height="100" viewBox="0 0 315 100">
+<rect width="315" height="100" rx="8" fill="#1e2127"/>
+<circle cx="18" cy="14" r="5" fill="#ff5f56"/><circle cx="36" cy="14" r="5" fill="#ffbd2e"/><circle cx="54" cy="14" r="5" fill="#27c93f"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" xml:space="preserve">
+<text x="16" y="58"><tspan fill="#dcdfe4">$ </tspan><tspan fill="#e06c75">alias</tspan><tspan fill="#dcdfe4"> </tspan><tspan fill="#00af00">gst</tspan><tspan fill="#0087ff">=</tspan><tspan fill="#98c379" font-weight="bold">&#x27;</tspan><tspan fill="#98c379">git status</tspan><tspan fill="#98c379" font-weight="bold">&#x27;</tspan></text>
+<text x="16" y="78"><tspan fill="#dcdfe4">$ </tspan><tspan fill="#98c379">git</tspan><tspan fill="#dcdfe4"> status</tspan><tspan fill="#6c6c6c" font-style="italic">    -&gt; alias: gst</tspan></text>
+</g></svg>
