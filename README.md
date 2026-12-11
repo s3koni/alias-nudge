@@ -1,26 +1,42 @@
-# alias-nudge for Fish
+<div align="center">
 
-This branch will hold the Fish version of alias-nudge. **It isn't written yet.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s3koni/alias-nudge/main/assets/page-fish-dark.svg">
+  <img src="https://raw.githubusercontent.com/s3koni/alias-nudge/main/assets/page-fish-light.svg" width="880" alt="alias-nudge for Fish: coming soon">
+</picture>
 
-alias-nudge reminds you about aliases you already have: when the line you've typed is exactly what one of your aliases expands to, a muted hint appears to the right of the command.
+<p>
+  <a href="https://github.com/s3koni/alias-nudge"><b>Overview</b></a>
+  &nbsp;&nbsp;/&nbsp;&nbsp;
+  <a href="https://github.com/s3koni/alias-nudge/tree/bash">Bash</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/s3koni/alias-nudge/tree/zsh">Zsh</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <b>Fish</b>
+</p>
 
-- For an overview and the versions for other shells, see the [`main` branch](https://github.com/s3koni/alias-nudge).
-- The Bash version (for [ble.sh](https://github.com/akinomyoga/ble.sh)) is available on the [`bash` branch](https://github.com/s3koni/alias-nudge/tree/bash).
+</div>
+
+## Coming soon
+
+The Fish version of alias-nudge isn't released yet. When it is, this page will have its installation steps and settings.
+
+alias-nudge reminds you about aliases you already have: when the line you've typed is exactly what one of your aliases expands to, a muted hint appears to the right of the command. You can see it working in the [overview](https://github.com/s3koni/alias-nudge), and use it today with [Bash and ble.sh](https://github.com/s3koni/alias-nudge/tree/bash).
 
 ## Download
 
-When this version is released, its files will download from this branch:
+Once released, the Fish version's files will download from this branch:
 
 ```text
 https://raw.githubusercontent.com/s3koni/alias-nudge/fish/<file>
 ```
 
-## Plan
-
-- Same behaviour and setting names (`ALIAS_NUDGE_*`) as the Bash version, where Fish allows.
-- Files at the root of this branch, so Fish plugin managers can install from it.
-- Releases tagged `fish-v<version>`, for example `fish-v0.1.0`.
+Releases will be tagged `fish-v<version>`, for example `fish-v0.1.0`.
 
 ## License
 
 [MIT](LICENSE)
+
+<br>
+
+<p align="center"><a href="https://github.com/s3koni/alias-nudge">Back to the alias-nudge overview</a></p>
