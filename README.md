@@ -1,13 +1,13 @@
-# alias-nudge
+# alias-nudge for Bash
 
-[![CI](https://github.com/s3koni/alias-nudge/actions/workflows/ci.yml/badge.svg)](https://github.com/s3koni/alias-nudge/actions/workflows/ci.yml)
+[![CI](https://github.com/s3koni/alias-nudge/actions/workflows/ci.yml/badge.svg?branch=bash)](https://github.com/s3koni/alias-nudge/actions/workflows/ci.yml?query=branch%3Abash)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 alias-nudge reminds you about aliases you already have. When the line you've typed is exactly what one of your aliases expands to, a muted hint appears to the right of the command:
 
 ![Typing "git status" shows a grey italic hint "-> alias: gst" after the command](docs/demo.svg)
 
-This branch is the Bash version, a pure-Bash plugin for [ble.sh](https://github.com/akinomyoga/ble.sh). For other shells, see [Other shells](#other-shells).
+This is the Bash version, a pure-Bash plugin for [ble.sh](https://github.com/akinomyoga/ble.sh), on the `bash` branch. For an overview and the versions for other shells, see the [`main` branch](https://github.com/s3koni/alias-nudge).
 
 - **The hint is only visual.** Enter runs exactly what you typed, and any other key dismisses the hint. Hint text never ends up in your command.
 - **Hints stop once you've acted on them.** A hint counts only when you run the command while it's showing. After the number of runs you choose (1 by default), that hint doesn't appear again for the rest of the session.
@@ -34,10 +34,10 @@ Both methods below install the same two files:
 
 ```bash
 mkdir -p ~/.local/share/alias-nudge ~/.config/alias-nudge
-curl -fsSL https://raw.githubusercontent.com/s3koni/alias-nudge/main/alias-nudge.bash \
+curl -fsSL https://raw.githubusercontent.com/s3koni/alias-nudge/bash/alias-nudge.bash \
   -o ~/.local/share/alias-nudge/alias-nudge.bash
 [ -f ~/.config/alias-nudge/alias-nudge.conf ] ||
-  curl -fsSL https://raw.githubusercontent.com/s3koni/alias-nudge/main/alias-nudge.conf \
+  curl -fsSL https://raw.githubusercontent.com/s3koni/alias-nudge/bash/alias-nudge.conf \
     -o ~/.config/alias-nudge/alias-nudge.conf
 ```
 
@@ -46,7 +46,7 @@ To update, run the same commands again. They replace the plugin but keep your co
 #### Or clone with git
 
 ```bash
-git clone https://github.com/s3koni/alias-nudge.git ~/.local/share/alias-nudge
+git clone --branch bash --single-branch https://github.com/s3koni/alias-nudge.git ~/.local/share/alias-nudge
 mkdir -p ~/.config/alias-nudge
 [ -f ~/.config/alias-nudge/alias-nudge.conf ] ||
   cp ~/.local/share/alias-nudge/alias-nudge.conf ~/.config/alias-nudge/
@@ -172,15 +172,16 @@ When the line does match, the plugin calls `ble/complete/auto-complete/enter` to
 
 ## Other shells
 
-Each shell gets its own branch, because plugin managers expect a shell's files at the root of the repository:
+Each shell has its own branch, because plugin managers expect a shell's files at the root of the repository. The [`main` branch](https://github.com/s3koni/alias-nudge) has an overview and the download commands for every shell.
 
-| Branch | Shell | Status |
+| Branch | Contents | Status |
 |---|---|---|
-| `main` | Bash with ble.sh | Available |
-| `zsh` | Zsh | Planned |
-| `fish` | Fish | Planned |
+| [`main`](https://github.com/s3koni/alias-nudge) | Overview and downloads for every shell | |
+| [`bash`](https://github.com/s3koni/alias-nudge/tree/bash) | Bash with ble.sh (this branch) | Available |
+| [`zsh`](https://github.com/s3koni/alias-nudge/tree/zsh) | Zsh | Planned |
+| [`fish`](https://github.com/s3koni/alias-nudge/tree/fish) | Fish | Planned |
 
-The branches don't share history or code, only the idea and the settings names (`ALIAS_NUDGE_*`). Plugin managers can install from a branch, for example `fisher install s3koni/alias-nudge@fish`.
+The shell branches don't share history or code, only the idea and the setting names (`ALIAS_NUDGE_*`).
 
 ## Development
 

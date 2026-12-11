@@ -21,7 +21,7 @@
 #
 # Requirements: Bash >= 4.2 (associative arrays + `declare -g`), ble.sh 0.4+.
 #
-# https://github.com/s3koni/alias-nudge
+# https://github.com/s3koni/alias-nudge/tree/bash
 # SPDX-License-Identifier: MIT
 
 if [ -z "${BASH_VERSION-}" ] || ((BASH_VERSINFO[0] < 4 || BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] < 2)); then
