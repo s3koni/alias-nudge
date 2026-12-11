@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img" aria-label="Features: purely visual, retires itself, stays out of your way, no cost per keystroke">
+<title>Features: purely visual, retires itself, stays out of your way, no cost per keystroke</title>
+<style>
+.sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif} .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace}
+
+</style>
+<defs>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="427" height="167" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="24" y="24" width="44" height="44" rx="11" fill="url(#ac)" fill-opacity=".12" stroke="url(#ac)" stroke-opacity=".55"/>
+<g transform="translate(34 34)" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g>
+<text class="sans" x="24" y="100" font-size="17" font-weight="600" fill="#1f2328">Purely visual</text>
+<text class="sans" x="24" y="127" font-size="14" fill="#59636e">The hint is drawn, never typed. Enter runs</text>
+<text class="sans" x="24" y="148" font-size="14" fill="#59636e">exactly the command you wrote.</text>
+<rect x="452.5" y="0.5" width="427" height="167" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="476" y="24" width="44" height="44" rx="11" fill="url(#ac)" fill-opacity=".12" stroke="url(#ac)" stroke-opacity=".55"/>
+<g transform="translate(486 34)" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.4l2.9 2.9 5.6-6"/></g>
+<text class="sans" x="476" y="100" font-size="17" font-weight="600" fill="#1f2328">Retires itself</text>
+<text class="sans" x="476" y="127" font-size="14" fill="#59636e">Run the command and the hint stays quiet</text>
+<text class="sans" x="476" y="148" font-size="14" fill="#59636e">for the rest of the session. Limit is yours.</text>
+<rect x="0.5" y="192.5" width="427" height="167" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="24" y="216" width="44" height="44" rx="11" fill="url(#ac)" fill-opacity=".12" stroke="url(#ac)" stroke-opacity=".55"/>
+<g transform="translate(34 226)" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11M18 7h3M3 17h5M12 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></g>
+<text class="sans" x="24" y="292" font-size="17" font-weight="600" fill="#1f2328">Stays out of your way</text>
+<text class="sans" x="24" y="319" font-size="14" fill="#59636e">Set how far right it sits, its text and colour.</text>
+<text class="sans" x="24" y="340" font-size="14" fill="#59636e">It hides the moment you keep typing.</text>
+<rect x="452.5" y="192.5" width="427" height="167" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="476" y="216" width="44" height="44" rx="11" fill="url(#ac)" fill-opacity=".12" stroke="url(#ac)" stroke-opacity=".55"/>
+<g transform="translate(486 226)" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></g>
+<text class="sans" x="476" y="292" font-size="17" font-weight="600" fill="#1f2328">No cost per keystroke</text>
+<text class="sans" x="476" y="319" font-size="14" fill="#59636e">Aliases are indexed once. Each check is a</text>
+<text class="sans" x="476" y="340" font-size="14" fill="#59636e">hash lookup, with no subshells or tools.</text>
+</svg>

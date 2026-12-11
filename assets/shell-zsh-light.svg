@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="150" viewBox="0 0 272 150" role="img" aria-label="Zsh: Planned. Branch zsh.">
+<title>Zsh: Planned. Branch zsh.</title>
+<style>
+.sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif} .mono{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace}
+
+@keyframes ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
+
+</style>
+<defs>
+<linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+<clipPath id="c"><rect width="272" height="150" rx="14"/></clipPath>
+</defs>
+<rect x=".5" y=".5" width="271" height="149" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+<text class="mono" x="22" y="34" font-size="12" fill="#818b98">branch: zsh</text>
+<text class="sans" x="22" y="72" font-size="26" font-weight="650" fill="#59636e">Zsh</text>
+<text class="sans" x="22" y="96" font-size="14" fill="#59636e">Coming in a later release</text>
+<rect x="22.5" y="112.5" width="86" height="23" rx="11.5" fill="none" stroke="#d0d7de"/>
+<circle cx="36" cy="124" r="3.5" fill="none" stroke="#818b98" stroke-width="1.5"/>
+<text class="sans" x="47" y="128.5" font-size="12.5" font-weight="600" fill="#818b98">Planned</text>
+</svg>
